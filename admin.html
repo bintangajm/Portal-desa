@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Desa Sukamakmur — Panel Admin Desa</title>
+  <title>Desa Sukamakmur — Portal Layanan Warga</title>
   <style>
     :root {
       --bg: #eef4f0;
@@ -14,20 +14,20 @@
       --primary: #146c43;
       --primary-dark: #0e4e30;
       --primary-soft: #e2f2ea;
+      --accent: #0d6efd;
+      --accent-soft: #e7f1ff;
+      --wa: #198754;
+      --wa-soft: #e6f6ed;
       --border: #d4e2da;
       --warn-bg: #fff6e5;
       --warn-text: #8a5300;
       --ok-bg: #e3f5ec;
       --ok-text: #12623c;
-      --danger-bg: #fdeaea;
-      --danger-text: #9b1c1c;
       --shadow: 0 8px 24px rgba(18, 44, 32, 0.06);
       --radius: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -38,14 +38,14 @@
     }
 
     .container {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 16px 14px 52px;
     }
 
     .hero-card {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-      color: #ffffff;
+      color: #fff;
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow);
@@ -55,30 +55,53 @@
     .hero-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 8px;
     }
 
     .hero-pill {
       display: inline-block;
       background: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
+      color: #fff;
       padding: 4px 12px;
       border-radius: 999px;
       font-size: 0.78rem;
       font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .sync-pill {
+      font-size: 0.76rem;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .hero-title {
-      margin: 8px 0 4px;
-      font-size: 1.35rem;
+      margin: 10px 0 4px;
+      font-size: 1.4rem;
+      line-height: 1.25;
     }
 
     .hero-sub {
       margin: 0;
       font-size: 0.9rem;
       color: rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 0.84rem;
+    }
+
+    @media (min-width: 680px) {
+      .hero-meta { grid-template-columns: repeat(3, 1fr); }
     }
 
     .card {
@@ -111,20 +134,18 @@
     .tab-btn.active {
       background: var(--primary);
       border-color: var(--primary);
-      color: #ffffff;
+      color: #fff;
     }
 
-    .grid-4 {
+    .grid-3 {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: 1fr;
       gap: 12px;
       margin-bottom: 14px;
     }
 
     @media (min-width: 720px) {
-      .grid-4 {
-        grid-template-columns: repeat(4, 1fr);
-      }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
     }
 
     .grid-2 {
@@ -134,9 +155,7 @@
     }
 
     @media (min-width: 760px) {
-      .grid-2 {
-        grid-template-columns: 1fr 1fr;
-      }
+      .grid-2 { grid-template-columns: 1fr 1fr; }
     }
 
     .stat-card {
@@ -144,661 +163,3 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 15px;
-      box-shadow: var(--shadow);
-    }
-
-    .stat-label {
-      font-size: 0.76rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .stat-value {
-      font-size: 1.7rem;
-      font-weight: 800;
-      margin: 6px 0 2px;
-    }
-
-    .stat-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .section-title {
-      margin: 0 0 12px;
-      font-size: 1.05rem;
-    }
-
-    .form-group {
-      margin-bottom: 11px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    input,
-    select {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.92rem;
-      font-family: inherit;
-      background: #ffffff;
-      color: var(--text);
-    }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-light {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.35);
-      color: #ffffff;
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      border-radius: 8px;
-    }
-
-    .btn-danger {
-      background: var(--danger-bg);
-      border-color: #f5c2c2;
-      color: var(--danger-text);
-    }
-
-    .list-item {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      background: var(--surface);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .list-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .item-title {
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .item-meta {
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-    }
-
-    .badge-warn {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-    }
-
-    .badge-ok {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.88rem;
-    }
-
-    th,
-    td {
-      text-align: left;
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      color: var(--muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #15251e;
-      color: #ffffff;
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      z-index: 2000;
-      display: none;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <div id="loginScreen" class="card" style="max-width: 420px; margin: 40px auto;">
-      <span class="badge badge-ok" style="margin-bottom: 8px;">AKSES PERANGKAT DESA</span>
-      <h2 style="margin: 4px 0 8px;">Login Admin Desa Sukamakmur</h2>
-      <p class="item-meta">Masukkan PIN perangkat desa untuk mengelola kependudukan, persuratan, pengaduan, dan APBDes.</p>
-      <form onsubmit="login(event)">
-        <div class="form-group">
-          <label for="pinInput">PIN Admin</label>
-          <input id="pinInput" type="password" placeholder="PIN bawaan: 1234" required />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk Panel Admin</button>
-      </form>
-    </div>
-
-    <div id="adminPanel" style="display: none;">
-      <div class="hero-card">
-        <div class="hero-top">
-          <div>
-            <span class="hero-pill">PANEL ADMINISTRASI DESA</span>
-            <h1 class="hero-title" id="aVillageName">Desa Sukamakmur</h1>
-            <p class="hero-sub" id="aVillageSub">Kecamatan Ciomas, Kabupaten Bogor</p>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="btn btn-light btn-sm" onclick="exportBackupJSON()">Cadangkan JSON</button>
-            <button class="btn btn-light btn-sm" onclick="logout()">Kunci / Keluar</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="dasbor" onclick="switchTab('dasbor')">Dasbor</button>
-        <button class="tab-btn" data-tab="penduduk" onclick="switchTab('penduduk')">Penduduk</button>
-        <button class="tab-btn" data-tab="persuratan" onclick="switchTab('persuratan')">Persuratan</button>
-        <button class="tab-btn" data-tab="pengaduan" onclick="switchTab('pengaduan')">Pengaduan</button>
-        <button class="tab-btn" data-tab="apbdes" onclick="switchTab('apbdes')">APBDes</button>
-        <button class="tab-btn" data-tab="pengaturan" onclick="switchTab('pengaturan')">Profil &amp; PIN</button>
-      </div>
-
-      <div id="adminContent"></div>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
-  <script>
-    const STORAGE_KEY = "portal_desa_sukamakmur_v4";
-    const DEFAULT_DATA = {
-      adminPin: "1234",
-      lastWaLink: "",
-      lastWaLabel: "",
-      profile: {
-        name: "Desa Sukamakmur",
-        district: "Kecamatan Ciomas, Kabupaten Bogor",
-        address: "Jl. Raya Sukamakmur No. 12, Ciomas, Kab. Bogor",
-        contact: "0812-3456-7890",
-        waAdmin: "6281234567890"
-      },
-      residents: [
-        { id: "W01", nik: "3201011205880001", name: "Ahmad Fauzi", rtRw: "RT 01 / RW 02", address: "Kp. Sukamakmur", job: "Wiraswasta" },
-        { id: "W02", nik: "3201015408920002", name: "Rina Marlina", rtRw: "RT 03 / RW 01", address: "Kp. Ciomas Hilir", job: "Guru" },
-        { id: "W03", nik: "3201010903850003", name: "Budi Santoso", rtRw: "RT 02 / RW 04", address: "Kp. Pasir Jaya", job: "Pedagang" },
-        { id: "W04", nik: "3201016111950004", name: "Siti Aminah", rtRw: "RT 04 / RW 03", address: "Kp. Sukamakmur", job: "Ibu Rumah Tangga" }
-      ],
-      letters: [
-        { id: "SRT-2026-01", applicant: "Rina Marlina", nik: "3201015408920002", type: "Surat Keterangan Domisili", number: "474/015/DS-SM/2026", purpose: "Keperluan administrasi sekolah anak", status: "Diproses", date: "2026-12-10" },
-        { id: "SRT-2026-02", applicant: "Budi Santoso", nik: "3201010903850003", type: "Surat Keterangan Usaha (SKU)", number: "470/014/DS-SM/2026", purpose: "Pengajuan modal usaha mikro", status: "Selesai", date: "2026-12-08" }
-      ],
-      complaints: [
-        { id: "ADU-01", reporter: "Mulyadi", location: "RT 02 / RW 01", category: "Kebersihan & Lingkungan", detail: "Penumpukan sampah di saluran air dekat gang utama.", status: "Baru", date: "2026-12-14" },
-        { id: "ADU-02", reporter: "Hendra Wijaya", location: "Dusun Kenanga", category: "Infrastruktur & Jalan", detail: "Lampu penerangan jalan padam pada malam hari.", status: "Ditindaklanjuti", date: "2026-12-12" }
-      ],
-      apbdes: [
-        { id: "APB-1", sector: "Pembangunan Desa", item: "Pavingisasi & Drainase Lingkungan", budget: 800000000, realized: 720000000 },
-        { id: "APB-2", sector: "Penyelenggaraan Pemerintahan", item: "Operasional & Pelayanan Administrasi", budget: 350000000, realized: 315000000 },
-        { id: "APB-3", sector: "Pemberdayaan Masyarakat", item: "Pelatihan UMKM & Ketahanan Pangan", budget: 244318182, realized: 192000000 }
-      ]
-    };
-
-    function cloneDefault() {
-      return JSON.parse(JSON.stringify(DEFAULT_DATA));
-    }
-
-    function loadData() {
-      try {
-        const fallback = cloneDefault();
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        return {
-          ...fallback,
-          ...parsed,
-          profile: { ...fallback.profile, ...(parsed.profile || {}) }
-        };
-      } catch (e) {
-        return cloneDefault();
-      }
-    }
-
-    let db = loadData();
-    let unlocked = false;
-    let tab = "dasbor";
-    let resQuery = "";
-    let letQuery = "";
-
-    function saveData() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-    }
-
-    function escapeHtml(s) {
-      return String(s ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
-    function formatRupiah(n) {
-      return "Rp " + Number(n || 0).toLocaleString("id-ID");
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.display = "block";
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => {
-        el.style.display = "none";
-      }, 2400);
-    }
-
-    function login(e) {
-      e.preventDefault();
-      if (document.getElementById("pinInput").value.trim() === db.adminPin) {
-        unlocked = true;
-        document.getElementById("loginScreen").style.display = "none";
-        document.getElementById("adminPanel").style.display = "block";
-        render();
-      } else {
-        showToast("PIN Admin salah");
-      }
-    }
-
-    function logout() {
-      unlocked = false;
-      document.getElementById("adminPanel").style.display = "none";
-      document.getElementById("loginScreen").style.display = "block";
-      document.getElementById("pinInput").value = "";
-    }
-
-    function switchTab(next) {
-      tab = next;
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === next));
-      render();
-    }
-
-    function exportBackupJSON() {
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "cadangan-portal-desa-sukamakmur.json";
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast("Cadangan JSON diunduh");
-    }
-
-    function addResident(e) {
-      e.preventDefault();
-      db.residents.push({
-        id: "W" + String(db.residents.length + 1).padStart(2, "0"),
-        name: document.getElementById("rName").value.trim(),
-        nik: document.getElementById("rNik").value.trim(),
-        rtRw: document.getElementById("rRtRw").value.trim(),
-        address: document.getElementById("rAddr").value.trim(),
-        job: document.getElementById("rJob").value.trim()
-      });
-      saveData();
-      e.target.reset();
-      render();
-      showToast("Penduduk ditambahkan");
-    }
-
-    function delResident(id) {
-      db.residents = db.residents.filter((r) => r.id !== id);
-      saveData();
-      render();
-      showToast("Penduduk dihapus");
-    }
-
-    function updLetter(id, st) {
-      const item = db.letters.find((l) => l.id === id);
-      if (item) {
-        item.status = st;
-        saveData();
-        render();
-        showToast("Status surat diperbarui");
-      }
-    }
-
-    function updComplaint(id, st) {
-      const item = db.complaints.find((c) => c.id === id);
-      if (item) {
-        item.status = st;
-        saveData();
-        render();
-        showToast("Status pengaduan diperbarui");
-      }
-    }
-
-    function delComplaint(id) {
-      db.complaints = db.complaints.filter((c) => c.id !== id);
-      saveData();
-      render();
-      showToast("Pengaduan dihapus");
-    }
-
-    function printLetter(id) {
-      const item = db.letters.find((l) => l.id === id);
-      if (!item) return;
-      const w = window.open("", "_blank", "width=740,height=640");
-      w.document.write(`
-        <html><head><title>${escapeHtml(item.number)}</title>
-        <style>body{font-family:Georgia,serif;padding:42px;line-height:1.65;color:#111}h2,h4{margin:0;text-align:center}hr{border:1px solid #111;margin:14px 0 22px}.box{margin:16px 0 16px 24px}.ttd{margin-top:48px;text-align:right}</style></head>
-        <body>
-          <h4>PEMERINTAH KABUPATEN BOGOR<br/>KECAMATAN CIOMAS</h4>
-          <h2>KANTOR KEPALA ${escapeHtml(db.profile.name.toUpperCase())}</h2>
-          <p style="text-align:center;font-size:13px;margin-top:4px;">${escapeHtml(db.profile.address)}</p>
-          <hr/>
-          <h3 style="text-align:center;text-decoration:underline;margin-bottom:4px;">${escapeHtml(item.type.toUpperCase())}</h3>
-          <p style="text-align:center;margin-top:0;">Nomor: ${escapeHtml(item.number)}</p>
-          <p>Yang bertanda tangan di bawah ini Kepala ${escapeHtml(db.profile.name)}, ${escapeHtml(db.profile.district)}, menerangkan dengan sebenarnya bahwa:</p>
-          <div class="box">
-            <strong>Nama Lengkap:</strong> ${escapeHtml(item.applicant)}<br/>
-            <strong>NIK:</strong> ${escapeHtml(item.nik)}<br/>
-            <strong>Keperluan:</strong> ${escapeHtml(item.purpose)}<br/>
-            <strong>Tanggal Pengajuan:</strong> ${escapeHtml(item.date)}
-          </div>
-          <p>Demikian surat keterangan ini dibuat untuk dapat dipergunakan sebagaimana mestinya.</p>
-          <div class="ttd">
-            ${escapeHtml(db.profile.name)}, ${escapeHtml(item.date)}<br/>
-            Kepala ${escapeHtml(db.profile.name)}<br/><br/><br/><br/>
-            <strong><u>__________________________</u></strong>
-          </div>
-          <script>window.print();<\/script>
-        </body></html>
-      `);
-      w.document.close();
-    }
-
-    function addApb(e) {
-      e.preventDefault();
-      db.apbdes.push({
-        id: "APB-" + (db.apbdes.length + 1),
-        sector: document.getElementById("aSec").value.trim(),
-        item: document.getElementById("aItem").value.trim(),
-        budget: Number(document.getElementById("aBud").value),
-        realized: Number(document.getElementById("aReal").value)
-      });
-      saveData();
-      e.target.reset();
-      render();
-      showToast("Pos APBDes ditambah");
-    }
-
-    function delApb(id) {
-      db.apbdes = db.apbdes.filter((a) => a.id !== id);
-      saveData();
-      render();
-      showToast("Pos APBDes dihapus");
-    }
-
-    function saveSettings(e) {
-      e.preventDefault();
-      db.profile.name = document.getElementById("sName").value.trim();
-      db.profile.district = document.getElementById("sDist").value.trim();
-      db.profile.address = document.getElementById("sAddr").value.trim();
-      db.profile.contact = document.getElementById("sCont").value.trim();
-      let wa = document.getElementById("sWa").value.replace(/\D/g, "");
-      if (wa.startsWith("0")) wa = "62" + wa.slice(1);
-      if (wa) db.profile.waAdmin = wa;
-      const np = document.getElementById("sPin").value.trim();
-      if (np.length >= 4) db.adminPin = np;
-      saveData();
-      render();
-      showToast("Pengaturan disimpan");
-    }
-
-    function render() {
-      if (!unlocked) return;
-      document.getElementById("aVillageName").textContent = db.profile.name;
-      document.getElementById("aVillageSub").textContent = `${db.profile.district} • ${db.profile.address}`;
-
-      const totalBudget = db.apbdes.reduce((s, a) => s + Number(a.budget || 0), 0);
-      const totalRealized = db.apbdes.reduce((s, a) => s + Number(a.realized || 0), 0);
-      const pct = totalBudget > 0 ? Math.round((totalRealized / totalBudget) * 100) : 0;
-      const doneLetters = db.letters.filter((l) => l.status === "Selesai").length;
-      const openComplaints = db.complaints.filter((c) => c.status !== "Selesai").length;
-
-      if (tab === "dasbor") {
-        document.getElementById("adminContent").innerHTML = `
-          <div class="grid-4">
-            <div class="stat-card"><div class="stat-label">Penduduk</div><div class="stat-value">${db.residents.length}</div><div class="stat-sub">Warga terdaftar</div></div>
-            <div class="stat-card"><div class="stat-label">Surat</div><div class="stat-value">${db.letters.length}</div><div class="stat-sub">${doneLetters} selesai</div></div>
-            <div class="stat-card"><div class="stat-label">Pengaduan</div><div class="stat-value">${db.complaints.length}</div><div class="stat-sub">${openComplaints} perlu tindak lanjut</div></div>
-            <div class="stat-card"><div class="stat-label">Serapan APBDes</div><div class="stat-value">${pct}%</div><div class="stat-sub">${formatRupiah(totalRealized)}</div></div>
-          </div>
-
-          <div class="grid-2">
-            <div class="card">
-              <h3 class="section-title">Permohonan Surat Terbaru</h3>
-              ${db.letters.slice(0, 4).map((l) => `
-                <div class="list-item">
-                  <div>
-                    <div class="item-title">${escapeHtml(l.applicant)}</div>
-                    <div class="item-meta">${escapeHtml(l.type)} • ${escapeHtml(l.number)}</div>
-                  </div>
-                  <span class="badge ${l.status === "Selesai" ? "badge-ok" : "badge-warn"}">${escapeHtml(l.status)}</span>
-                </div>
-              `).join("")}
-            </div>
-            <div class="card">
-              <h3 class="section-title">Pengaduan Warga Terbaru</h3>
-              ${db.complaints.slice(0, 4).map((c) => `
-                <div class="list-item">
-                  <div>
-                    <div class="item-title">${escapeHtml(c.category)}</div>
-                    <div class="item-meta">${escapeHtml(c.reporter)} • ${escapeHtml(c.location)}</div>
-                  </div>
-                  <span class="badge ${c.status === "Selesai" ? "badge-ok" : "badge-warn"}">${escapeHtml(c.status)}</span>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      if (tab === "penduduk") {
-        const filteredRes = db.residents.filter((r) =>
-          !resQuery || r.name.toLowerCase().includes(resQuery) || r.nik.includes(resQuery) || r.rtRw.toLowerCase().includes(resQuery)
-        );
-        document.getElementById("adminContent").innerHTML = `
-          <div class="grid-2">
-            <div class="card">
-              <h3 class="section-title">Tambah Penduduk</h3>
-              <form onsubmit="addResident(event)">
-                <div class="form-group"><label>Nama Lengkap</label><input id="rName" required /></div>
-                <div class="form-group"><label>NIK</label><input id="rNik" required /></div>
-                <div class="form-group"><label>RT / RW</label><input id="rRtRw" required /></div>
-                <div class="form-group"><label>Alamat</label><input id="rAddr" required /></div>
-                <div class="form-group"><label>Pekerjaan</label><input id="rJob" required /></div>
-                <button class="btn btn-primary" type="submit">Simpan</button>
-              </form>
-            </div>
-            <div class="card">
-              <h3 class="section-title">Data Penduduk (${filteredRes.length})</h3>
-              <div class="form-group">
-                <input value="${escapeHtml(resQuery)}" oninput="resQuery=this.value.trim().toLowerCase();render();" placeholder="Cari nama, NIK, atau RT/RW..." />
-              </div>
-              <div class="table-wrap">
-                <table>
-                  <thead><tr><th>Nama &amp; NIK</th><th>RT/RW</th><th>Aksi</th></tr></thead>
-                  <tbody>
-                    ${filteredRes.map((r) => `
-                      <tr>
-                        <td><strong>${escapeHtml(r.name)}</strong><br/><span class="item-meta">${escapeHtml(r.nik)} • ${escapeHtml(r.job)}</span></td>
-                        <td>${escapeHtml(r.rtRw)}</td>
-                        <td><button class="btn btn-sm btn-danger" onclick="delResident('${r.id}')">Hapus</button></td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      if (tab === "persuratan") {
-        const filteredLet = db.letters.filter((l) =>
-          !letQuery || l.applicant.toLowerCase().includes(letQuery) || l.type.toLowerCase().includes(letQuery) || l.number.toLowerCase().includes(letQuery)
-        );
-        document.getElementById("adminContent").innerHTML = `
-          <div class="card">
-            <h3 class="section-title">Kelola &amp; Cetak Surat (${filteredLet.length})</h3>
-            <div class="form-group">
-              <input value="${escapeHtml(letQuery)}" oninput="letQuery=this.value.trim().toLowerCase();render();" placeholder="Cari nama pemohon, jenis surat, atau nomor surat..." />
-            </div>
-            ${filteredLet.map((l) => `
-              <div class="list-item">
-                <div>
-                  <div class="item-title">${escapeHtml(l.applicant)} — ${escapeHtml(l.type)}</div>
-                  <div class="item-meta">${escapeHtml(l.number)} • NIK: ${escapeHtml(l.nik)} • ${escapeHtml(l.date)}</div>
-                  <div class="item-meta" style="margin-top: 4px;">Keperluan: ${escapeHtml(l.purpose)}</div>
-                </div>
-                <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
-                  <select style="width: auto;" onchange="updLetter('${l.id}', this.value)">
-                    <option ${l.status === "Diajukan Warga" ? "selected" : ""}>Diajukan Warga</option>
-                    <option ${l.status === "Diproses" ? "selected" : ""}>Diproses</option>
-                    <option ${l.status === "Selesai" ? "selected" : ""}>Selesai</option>
-                  </select>
-                  <button class="btn btn-sm" onclick="printLetter('${l.id}')">Cetak Surat</button>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        `;
-        return;
-      }
-
-      if (tab === "pengaduan") {
-        document.getElementById("adminContent").innerHTML = `
-          <div class="card">
-            <h3 class="section-title">Kelola Pengaduan</h3>
-            ${db.complaints.map((c) => `
-              <div class="list-item">
-                <div>
-                  <div class="item-title">${escapeHtml(c.category)} (${escapeHtml(c.location)})</div>
-                  <div class="item-meta">${escapeHtml(c.reporter)} • ${escapeHtml(c.date)}</div>
-                  <div class="item-meta" style="margin-top: 4px;">${escapeHtml(c.detail)}</div>
-                </div>
-                <div style="display: flex; gap: 6px; align-items: center;">
-                  <select style="width: auto;" onchange="updComplaint('${c.id}', this.value)">
-                    <option ${c.status === "Baru" ? "selected" : ""}>Baru</option>
-                    <option ${c.status === "Ditindaklanjuti" ? "selected" : ""}>Ditindaklanjuti</option>
-                    <option ${c.status === "Selesai" ? "selected" : ""}>Selesai</option>
-                  </select>
-                  <button class="btn btn-sm btn-danger" onclick="delComplaint('${c.id}')">Hapus</button>
-                </div>
-              </div>
-            `).join("")}
-          </div>
-        `;
-        return;
-      }
-
-      if (tab === "apbdes") {
-        document.getElementById("adminContent").innerHTML = `
-          <div class="grid-2">
-            <div class="card">
-              <h3 class="section-title">Tambah Pos APBDes</h3>
-              <form onsubmit="addApb(event)">
-                <div class="form-group"><label>Bidang</label><input id="aSec" required /></div>
-                <div class="form-group"><label>Kegiatan</label><input id="aItem" required /></div>
-                <div class="form-group"><label>Anggaran (Rp)</label><input id="aBud" type="number" min="0" required /></div>
-                <div class="form-group"><label>Realisasi (Rp)</label><input id="aReal" type="number" min="0" required /></div>
-                <button class="btn btn-primary" type="submit">Simpan</button>
-              </form>
-            </div>
-            <div class="card">
-              <h3 class="section-title">Daftar APBDes</h3>
-              ${db.apbdes.map((a) => `
-                <div class="list-item">
-                  <div>
-                    <div class="item-title">${escapeHtml(a.item)}</div>
-                    <div class="item-meta">${escapeHtml(a.sector)} • Anggaran: ${formatRupiah(a.budget)} • Realisasi: ${formatRupiah(a.realized)}</div>
-                  </div>
-                  <button class="btn btn-sm btn-danger" onclick="delApb('${a.id}')">Hapus</button>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      document.getElementById("adminContent").innerHTML = `
-        <div class="card">
-          <h3 class="section-title">Profil Desa, WhatsApp Admin &amp; PIN</h3>
-          <form onsubmit="saveSettings(event)">
-            <div class="form-group"><label>Nama Desa</label><input id="sName" value="${escapeHtml(db.profile.name)}" required /></div>
-            <div class="form-group"><label>Kecamatan &amp; Kabupaten</label><input id="sDist" value="${escapeHtml(db.profile.district)}" required /></div>
-            <div class="form-group"><label>Alamat</label><input id="sAddr" value="${escapeHtml(db.profile.address)}" required /></div>
-            <div class="form-group"><label>Kontak</label><input id="sCont" value="${escapeHtml(db.profile.contact)}" required /></div>
-            <div class="form-group"><label>WhatsApp Admin (62...)</label><input id="sWa" value="${escapeHtml(db.profile.waAdmin)}" required /></div>
-            <div class="form-group"><label>PIN Admin Baru (opsional)</label><input id="sPin" type="password" placeholder="Minimal 4 karakter" /></div>
-            <button class="btn btn-primary" type="submit">Simpan Pengaturan</button>
-          </form>
-        </div>
-      `;
-    }
-  </script>
-</body>
-</html>
