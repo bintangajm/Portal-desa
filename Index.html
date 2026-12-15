@@ -52,6 +52,14 @@
       margin-bottom: 14px;
     }
 
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .hero-pill {
       display: inline-block;
       background: rgba(255, 255, 255, 0.16);
@@ -61,6 +69,13 @@
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.02em;
+    }
+
+    .sync-pill {
+      font-size: 0.76rem;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
     }
 
     .hero-title {
@@ -272,6 +287,16 @@
       font-size: 0.85rem;
     }
 
+    .guide-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
     .apb-item {
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -314,7 +339,10 @@
 <body>
   <div class="container">
     <div class="hero-card">
-      <span class="hero-pill">PORTAL LAYANAN WARGA</span>
+      <div class="hero-top">
+        <span class="hero-pill">PORTAL LAYANAN WARGA</span>
+        <span class="sync-pill" id="syncStatus">Memuat data...</span>
+      </div>
       <h1 class="hero-title" id="villageName">Desa Sukamakmur</h1>
       <p class="hero-sub" id="villageSub">Kecamatan Ciomas, Kabupaten Bogor • Pengajuan Surat, Pengaduan &amp; Transparansi APBDes</p>
       <div class="hero-meta">
@@ -328,7 +356,7 @@
       <button class="tab-btn active" data-tab="layanan" onclick="switchTab('layanan')">Layanan Mandiri</button>
       <button class="tab-btn" data-tab="pantau" onclick="switchTab('pantau')">Pantau Surat &amp; Aduan</button>
       <button class="tab-btn" data-tab="apbdes" onclick="switchTab('apbdes')">Transparansi APBDes</button>
-      <button class="tab-btn" data-tab="profil" onclick="switchTab('profil')">Profil Desa</button>
+      <button class="tab-btn" data-tab="profil" onclick="switchTab('profil')">Profil &amp; Syarat</button>
     </div>
 
     <div id="content"></div>
@@ -337,6 +365,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzjIU9ldQEA8tzreTf7SABXkqDjcTXCZ7V15pJ6Ai2LTqsaG-H2-VOczZCfq9-Xk4Y7/exec";
     const STORAGE_KEY = "portal_desa_sukamakmur_v4";
     const DEFAULT_DATA = {
       adminPin: "1234",
@@ -370,23 +399,66 @@
       ]
     };
 
-    function loadData() {
+    function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
+
+    function loadLocalData() {
       try {
+        const fallback = cloneDefault();
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(DEFAULT_DATA);
+        if (!raw) return fallback;
         const parsed = JSON.parse(raw);
-        return { ...structuredClone(DEFAULT_DATA), ...parsed, profile: { ...DEFAULT_DATA.profile, ...(parsed.profile || {}) } };
+        return { ...fallback, ...parsed, profile: { ...fallback.profile, ...(parsed.profile || {}) } };
       } catch (e) {
-        return structuredClone(DEFAULT_DATA);
+        return cloneDefault();
       }
     }
 
-    let db = loadData();
+    let db = loadLocalData();
     let currentTab = "layanan";
     let searchQuery = "";
+    let sessionWaLink = "";
+    let sessionWaLabel = "";
 
-    function saveData() {
+    function setSyncBadge(text) {
+      const el = document.getElementById("syncStatus");
+      if (el) el.textContent = text;
+    }
+
+    async function syncFromCloud() {
+      if (!API_URL || !API_URL.startsWith("http")) {
+        setSyncBadge("Mode Lokal");
+        return;
+      }
+      try {
+        setSyncBadge("Menyinkronkan...");
+        const res = await fetch(API_URL + "?t=" + Date.now());
+        const remote = await res.json();
+        if (remote && !remote.empty && remote.profile) {
+          const fallback = cloneDefault();
+          db = { ...fallback, ...remote, profile: { ...fallback.profile, ...(remote.profile || {}) } };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+          render();
+        }
+        setSyncBadge("Tersinkron Online");
+      } catch (e) {
+        setSyncBadge("Offline / Lokal");
+      }
+    }
+
+    async function saveData() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+      if (!API_URL || !API_URL.startsWith("http")) return;
+      try {
+        setSyncBadge("Menyimpan ke server...");
+        await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(db)
+        });
+        setSyncBadge("Tersinkron Online");
+      } catch (e) {
+        setSyncBadge("Tersimpan Lokal");
+      }
     }
 
     function escapeHtml(str) {
@@ -422,7 +494,7 @@
       render();
     }
 
-    function submitLetter(e) {
+    async function submitLetter(e) {
       e.preventDefault();
       const applicant = document.getElementById("lName").value.trim();
       const nik = document.getElementById("lNik").value.trim();
@@ -430,9 +502,10 @@
       const purpose = document.getElementById("lPurpose").value.trim();
       const idx = String(db.letters.length + 1).padStart(2, "0");
       const date = new Date().toISOString().slice(0, 10);
+      const code = "SRT-2026-" + idx;
 
       db.letters.unshift({
-        id: "SRT-2026-" + idx,
+        id: code,
         applicant,
         nik,
         type,
@@ -442,16 +515,16 @@
         date
       });
 
-      const msg = `Halo Admin ${db.profile.name}, saya mengajukan surat:\n- Nama: ${applicant}\n- NIK: ${nik}\n- Jenis: ${type}\n- Keperluan: ${purpose}\n- Tanggal: ${date}`;
-      db.lastWaLink = buildWaUrl(msg);
-      db.lastWaLabel = `Kirim Pengajuan Surat (${applicant}) ke WhatsApp Admin`;
-      saveData();
+      const msg = `Halo Admin ${db.profile.name}, saya mengajukan surat:\n- Kode: ${code}\n- Nama: ${applicant}\n- NIK: ${nik}\n- Jenis: ${type}\n- Keperluan: ${purpose}\n- Tanggal: ${date}`;
+      sessionWaLink = buildWaUrl(msg);
+      sessionWaLabel = `Kirim Pengajuan Surat ${code} (${applicant}) ke WhatsApp Admin`;
       e.target.reset();
       render();
       showToast("Pengajuan surat tersimpan");
+      await saveData();
     }
 
-    function submitComplaint(e) {
+    async function submitComplaint(e) {
       e.preventDefault();
       const reporter = document.getElementById("cName").value.trim();
       const location = document.getElementById("cLoc").value.trim();
@@ -459,9 +532,10 @@
       const detail = document.getElementById("cDetail").value.trim();
       const idx = String(db.complaints.length + 1).padStart(2, "0");
       const date = new Date().toISOString().slice(0, 10);
+      const code = "ADU-" + idx;
 
       db.complaints.unshift({
-        id: "ADU-" + idx,
+        id: code,
         reporter,
         location,
         category,
@@ -470,13 +544,13 @@
         date
       });
 
-      const msg = `Halo Admin ${db.profile.name}, pengaduan warga:\n- Pelapor: ${reporter}\n- Lokasi: ${location}\n- Kategori: ${category}\n- Uraian: ${detail}\n- Tanggal: ${date}`;
-      db.lastWaLink = buildWaUrl(msg);
-      db.lastWaLabel = `Kirim Pengaduan (${category}) ke WhatsApp Admin`;
-      saveData();
+      const msg = `Halo Admin ${db.profile.name}, pengaduan warga:\n- Kode: ${code}\n- Pelapor: ${reporter}\n- Lokasi: ${location}\n- Kategori: ${category}\n- Uraian: ${detail}\n- Tanggal: ${date}`;
+      sessionWaLink = buildWaUrl(msg);
+      sessionWaLabel = `Kirim Pengaduan ${code} (${category}) ke WhatsApp Admin`;
       e.target.reset();
       render();
       showToast("Pengaduan warga tersimpan");
+      await saveData();
     }
 
     function render() {
@@ -490,12 +564,12 @@
       const pct = totalBudget > 0 ? Math.round((totalRealized / totalBudget) * 100) : 0;
       const openComp = db.complaints.filter(c => c.status !== "Selesai").length;
 
-      const waCard = db.lastWaLink ? `
+      const waCard = sessionWaLink ? `
         <div class="wa-box">
           <strong>Tautan WhatsApp Admin siap:</strong><br/>
-          <span class="item-meta">${escapeHtml(db.lastWaLabel)}</span>
+          <span class="item-meta">${escapeHtml(sessionWaLabel)}</span>
           <div style="margin-top: 8px;">
-            <a class="btn btn-sm btn-wa" href="${escapeHtml(db.lastWaLink)}" target="_blank" rel="noopener">Buka WhatsApp Admin</a>
+            <a class="btn btn-sm btn-wa" href="${escapeHtml(sessionWaLink)}" target="_blank" rel="noopener">Buka WhatsApp Admin</a>
           </div>
         </div>
       ` : "";
@@ -523,13 +597,16 @@
           <div class="grid-2">
             <div class="card">
               <h3 class="section-title">Ajukan Surat Mandiri</h3>
+              <div class="guide-box">
+                Siapkan fotokopi KTP, KK, dan surat pengantar RT/RW saat pengambilan berkas fisik di kantor desa.
+              </div>
               <form onsubmit="submitLetter(event)">
                 <div class="form-group">
                   <label for="lName">Nama Pemohon</label>
                   <input id="lName" required />
                 </div>
                 <div class="form-group">
-                  <label for="lNik">NIK</label>
+                  <label for="lNik">NIK (16 Digit)</label>
                   <input id="lNik" required />
                 </div>
                 <div class="form-group">
@@ -545,13 +622,16 @@
                   <label for="lPurpose">Keperluan</label>
                   <textarea id="lPurpose" required></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">Simpan &amp; Siapkan WA Admin</button>
+                <button type="submit" class="btn btn-primary">Kirim &amp; Siapkan WA Admin</button>
               </form>
               ${waCard}
             </div>
 
             <div class="card">
               <h3 class="section-title">Kirim Pengaduan Warga</h3>
+              <div class="guide-box">
+                Laporkan masalah lingkungan, jalan, penerangan, atau pelayanan publik dengan mencantumkan lokasi RT/RW yang jelas.
+              </div>
               <form onsubmit="submitComplaint(event)">
                 <div class="form-group">
                   <label for="cName">Nama Pelapor</label>
@@ -574,7 +654,7 @@
                   <label for="cDetail">Uraian Pengaduan</label>
                   <textarea id="cDetail" required></textarea>
                 </div>
-                <button type="submit" class="btn btn-primary">Simpan &amp; Siapkan WA Admin</button>
+                <button type="submit" class="btn btn-primary">Kirim &amp; Siapkan WA Admin</button>
               </form>
               ${waCard}
             </div>
@@ -586,12 +666,14 @@
       if (currentTab === "pantau") {
         const filteredLetters = db.letters.filter(l =>
           !searchQuery ||
+          l.id.toLowerCase().includes(searchQuery) ||
           l.applicant.toLowerCase().includes(searchQuery) ||
           l.type.toLowerCase().includes(searchQuery) ||
           l.number.toLowerCase().includes(searchQuery)
         );
         const filteredComplaints = db.complaints.filter(c =>
           !searchQuery ||
+          c.id.toLowerCase().includes(searchQuery) ||
           c.reporter.toLowerCase().includes(searchQuery) ||
           c.category.toLowerCase().includes(searchQuery) ||
           c.location.toLowerCase().includes(searchQuery) ||
@@ -600,10 +682,11 @@
 
         document.getElementById("content").innerHTML = `
           <div class="card">
-            <div class="form-group" style="margin-bottom:0;">
-              <label for="searchBox">Cari Nama, Jenis Surat, Nomor Surat, atau Lokasi Aduan</label>
-              <input id="searchBox" value="${escapeHtml(searchQuery)}" oninput="updateSearch(this.value)" placeholder="Ketik kata kunci pencarian..." />
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <label for="searchBox" style="margin:0;">Cari Kode Tiket, Nama, Jenis Surat, atau Lokasi</label>
+              <button class="btn btn-sm" onclick="syncFromCloud()">Muat Data Terbaru</button>
             </div>
+            <input id="searchBox" value="${escapeHtml(searchQuery)}" oninput="updateSearch(this.value)" placeholder="Contoh: SRT-2026-01 atau Rina..." />
           </div>
 
           <div class="grid-2">
@@ -612,7 +695,7 @@
               ${filteredLetters.length ? filteredLetters.map(l => `
                 <div class="list-item">
                   <div>
-                    <div class="item-title">${escapeHtml(l.applicant)}</div>
+                    <div class="item-title">${escapeHtml(l.applicant)} <span class="item-meta">(${escapeHtml(l.id)})</span></div>
                     <div class="item-meta">${escapeHtml(l.type)} • ${escapeHtml(l.number)} • ${escapeHtml(l.date)}</div>
                   </div>
                   <span class="badge ${l.status === "Selesai" ? "badge-ok" : "badge-warn"}">${escapeHtml(l.status)}</span>
@@ -625,8 +708,8 @@
               ${filteredComplaints.length ? filteredComplaints.map(c => `
                 <div class="list-item">
                   <div>
-                    <div class="item-title">${escapeHtml(c.category)}</div>
-                    <div class="item-meta">${escapeHtml(c.reporter)} • ${escapeHtml(c.location)}</div>
+                    <div class="item-title">${escapeHtml(c.category)} <span class="item-meta">(${escapeHtml(c.id)})</span></div>
+                    <div class="item-meta">${escapeHtml(c.reporter)} • ${escapeHtml(c.location)} • ${escapeHtml(c.date)}</div>
                     <div class="item-meta" style="margin-top:4px;">${escapeHtml(c.detail)}</div>
                   </div>
                   <span class="badge ${c.status === "Selesai" ? "badge-ok" : c.status === "Ditindaklanjuti" ? "badge-info" : "badge-warn"}">${escapeHtml(c.status)}</span>
@@ -671,17 +754,27 @@
       }
 
       document.getElementById("content").innerHTML = `
-        <div class="card">
-          <h3 class="section-title">Profil ${escapeHtml(db.profile.name)}</h3>
-          <p><strong>Wilayah:</strong> ${escapeHtml(db.profile.district)}</p>
-          <p><strong>Alamat Kantor Desa:</strong> ${escapeHtml(db.profile.address)}</p>
-          <p><strong>Kontak Resmi:</strong> ${escapeHtml(db.profile.contact)}</p>
-          <p><strong>Jam Pelayanan:</strong> Senin–Jumat, pukul 08.00–15.00 WIB</p>
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="section-title">Profil ${escapeHtml(db.profile.name)}</h3>
+            <p><strong>Wilayah:</strong> ${escapeHtml(db.profile.district)}</p>
+            <p><strong>Alamat Kantor Desa:</strong> ${escapeHtml(db.profile.address)}</p>
+            <p><strong>Kontak Resmi:</strong> ${escapeHtml(db.profile.contact)}</p>
+            <p><strong>Jam Pelayanan:</strong> Senin–Jumat, pukul 08.00–15.00 WIB</p>
+          </div>
+          <div class="card">
+            <h3 class="section-title">Persyaratan Umum Layanan Surat</h3>
+            <p><strong>1. Surat Keterangan Domisili:</strong> Fotokopi KTP, KK, dan pengantar RT/RW.</p>
+            <p><strong>2. Surat Keterangan Usaha (SKU):</strong> Fotokopi KTP, KK, dan bukti/foto lokasi usaha.</p>
+            <p><strong>3. Surat Keterangan Tidak Mampu (SKTM):</strong> Fotokopi KTP, KK, dan pengantar RT/RW.</p>
+            <p><strong>4. Surat Pengantar SKCK:</strong> Fotokopi KTP, KK, Akta Kelahiran/Ijazah, dan pengantar RT/RW.</p>
+          </div>
         </div>
       `;
     }
 
     render();
+    syncFromCloud();
   </script>
 </body>
 </html>
