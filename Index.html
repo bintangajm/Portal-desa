@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Administrasi & Layanan Desa Terpadu</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: rgba(15, 118, 110, 0.2); }
+    body { background: #f1f5f9; color: #0f172a; padding: 12px; line-height: 1.45; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+
+    .topbar {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 12px; display: flex; flex-wrap: wrap;
+      gap: 10px; align-items: center; justify-content: space-between;
+    }
+    .title-box h1 { font-size: 18px; color: #0f172a; }
+    .title-box p { font-size: 12.5px; color: #64748b; margin-top: 2px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    button, .btn, .tab-btn {
+      touch-action: manipulation;
+      user-select: none;
+    }
+    .btn {
+      border: 1px solid #cbd5e1; background: #ffffff; color: #0f172a;
+      padding: 9px 13px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:active { opacity: 0.8; transform: scale(0.99); }
+    .btn-primary { background: #0f766e; color: #ffffff; border-color: #0f766e; }
+    .btn-danger { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tab-btn {
+      border: 1px solid #cbd5e1; background: #ffffff; color: #334155;
+      padding: 9px 14px; border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #0f766e; color: #ffffff; border-color: #0f766e; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+    .card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
+      padding: 14px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .stat-lbl { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; }
+    .stat-num { font-size: 24px; font-weight: 800; color: #0f172a; margin: 4px 0; }
+    .stat-note { font-size: 12px; color: #0f766e; font-weight: 600; }
+
+    .list-item { padding: 9px 0; border-bottom: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .list-item:last-child { border-bottom: none; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .bg-green { background: #dcfce7; color: #166534; }
+    .bg-amber { background: #fef3c7; color: #92400e; }
+    .bg-blue { background: #e0f2fe; color: #075985; }
+    .bg-red { background: #fee2e2; color: #991b1b; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .input { padding: 9px 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #ffffff; width: 100%; }
+    .search { max-width: 280px; }
+
+    .table-box { overflow-x: auto; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f8fafc; color: #475569; font-size: 11.5px; text-transform: uppercase; }
+
+    .form-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 12px; display: none; }
+    .form-box.open { display: block; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: #475569; margin-bottom: 4px; }
+
+    .bar-bg { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-top: 4px; }
+    .bar-fill { height: 100%; background: #0f766e; }
+
+    .print-card { background: #ffffff; border: 1px solid #94a3b8; border-radius: 12px; padding: 20px; margin-top: 12px; display: none; font-family: 'Times New Roman', serif; }
+    .print-card.open { display: block; }
+
+    .info-bar {
+      background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46;
+      padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 12px;
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .info-bar.show { display: flex; }
+
+    .export-box {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px;
+      padding: 14px; margin-bottom: 12px; display: none;
+    }
+    .export-box.open { display: block; }
+    .export-area {
+      width: 100%; min-height: 150px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+      background: #f8fafc; color: #0f172a; margin: 8px 0 10px;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      .print-card { border: none; box-shadow: none; margin: 0; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap" id="appRoot">
+  <div class="topbar no-print">
+    <div class="title-box">
+      <h1 id="desaHeading">Desa Sukamakmur — Portal Administrasi Desa</h1>
+      <p id="wilayahSub">Kecamatan Ciomas, Kabupaten Bogor • Kependudukan, Persuratan, Pengaduan &amp; APBDes</p>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="btnEksporJson" data-action="export-json">Salin/Unduh JSON</button>
+      <button type="button" class="btn" id="btnEksporCsv" data-action="export-csv">Salin/Unduh CSV</button>
+      <button type="button" class="btn btn-primary" id="btnResetContoh" data-action="reset-contoh">Muat Contoh</button>
+    </div>
+  </div>
+
+  <div class="info-bar no-print" id="infoPesan">
+    <span id="infoTeks"></span>
+    <button type="button" class="btn btn-sm" id="btnTutupInfo" data-action="close-info">Tutup</button>
+  </div>
+
+  <div class="export-box no-print" id="kotakEkspor">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+      <strong id="judulEkspor" style="font-size:14px;">Hasil Ekspor Data</strong>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary btn-sm" id="btnSalinEkspor" data-action="copy-export">Salin Teks</button>
+        <button type="button" class="btn btn-sm" id="btnTutupEkspor" data-action="close-export">Tutup</button>
+      </div>
+    </div>
+    <textarea class="export-area" id="isiEkspor" readonly></textarea>
+    <p style="font-size:12px; color:#64748b;">Jika tombol salin otomatis diblokir oleh *browser* HP, tekan dan tahan di dalam kotak teks di atas lalu pilih <strong>Pilih semua</strong> &rarr; <strong>Salin</strong>.</p>
+  </div>
+
+  <div class="tabs no-print" id="tabBar">
+    <button type="button" class="tab-btn active" data-tab="dasbor">Dasbor</button>
+    <button type="button" class="tab-btn" data-tab="penduduk">Penduduk</button>
+    <button type="button" class="tab-btn" data-tab="surat">Persuratan</button>
+    <button type="button" class="tab-btn" data-tab="aduan">Pengaduan</button>
+    <button type="button" class="tab-btn" data-tab="apbdes">APBDes</button>
+    <button type="button" class="tab-btn" data-tab="profil">Profil &amp; Data</button>
+  </div>
+
+  <div class="panel active no-print" id="panel-dasbor">
+    <div class="grid-4" id="boxStatistik">
+      <div class="card"><div class="stat-lbl">Total Penduduk</div><div class="stat-num">4</div><div class="stat-note">Warga terdaftar</div></div>
+      <div class="card"><div class="stat-lbl">Layanan Surat</div><div class="stat-num">2</div><div class="stat-note">1 surat selesai</div></div>
+      <div class="card"><div class="stat-lbl">Pengaduan Warga</div><div class="stat-num">2</div><div class="stat-note">2 perlu tindak lanjut</div></div>
+      <div class="card"><div class="stat-lbl">Serapan APBDes</div><div class="stat-num">88%</div><div class="stat-note">Rp 1.227.000.000</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:15px; margin-bottom:10px;">Permohonan Surat Terbaru</h3>
+        <div id="boxSuratTerbaru"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px; margin-bottom:10px;">Pengaduan Warga Terkini</h3>
+        <div id="boxAduanTerbaru"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel no-print" id="panel-penduduk">
+    <div class="toolbar">
+      <input type="text" class="input search" id="cariPenduduk" placeholder="Cari NIK, nama, dusun..." />
+      <button type="button" class="btn btn-primary" data-toggle="formPenduduk">+ Tambah Penduduk</button>
+    </div>
+    <div class="form-box" id="formPenduduk">
+      <div class="form-grid">
+        <div class="field"><label>NIK</label><input type="text" class="input" id="inNik" placeholder="3201291204880009" /></div>
+        <div class="field"><label>Nama Lengkap</label><input type="text" class="input" id="inNamaP" placeholder="Nama warga" /></div>
+        <div class="field"><label>Jenis Kelamin</label><select class="input" id="inJk"><option value="Laki-laki">Laki-laki</option><option value="Perempuan">Perempuan</option></select></div>
+        <div class="field"><label>Dusun / RT-RW</label><input type="text" class="input" id="inDusun" placeholder="Dusun Melati RT 01/01" /></div>
+        <div class="field"><label>Pekerjaan</label><input type="text" class="input" id="inKerja" placeholder="Petani / Pedagang" /></div>
+        <div class="field"><label>Status</label><select class="input" id="inStatusP"><option value="Tetap">Tetap</option><option value="Pendatang">Pendatang</option></select></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="btnSimpanPenduduk" data-action="save-penduduk">Simpan Warga</button>
+      <button type="button" class="btn btn-sm" data-toggle="formPenduduk">Tutup</button>
+    </div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>NIK</th><th>Nama</th><th>L/P</th><th>Dusun</th><th>Pekerjaan</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="tabelPenduduk"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel no-print" id="panel-surat">
+    <div class="toolbar">
+      <input type="text" class="input search" id="cariSurat" placeholder="Cari nomor surat, pemohon..." />
+      <button type="button" class="btn btn-primary" data-toggle="formSurat">+ Buat Surat</button>
+    </div>
+    <div class="form-box" id="formSurat">
+      <div class="form-grid">
+        <div class="field"><label>Jenis Surat</label><select class="input" id="inJenisS"><option value="Surat Keterangan Domisili">Surat Keterangan Domisili</option><option value="Surat Keterangan Usaha (SKU)">Surat Keterangan Usaha (SKU)</option><option value="Surat Keterangan Tidak Mampu (SKTM)">Surat Keterangan Tidak Mampu (SKTM)</option></select></div>
+        <div class="field"><label>NIK Pemohon</label><input type="text" class="input" id="inNikS" placeholder="3201291204880001" /></div>
+        <div class="field"><label>Nama Pemohon</label><input type="text" class="input" id="inNamaS" placeholder="Nama pemohon" /></div>
+        <div class="field"><label>Keperluan</label><input type="text" class="input" id="inKeperluanS" placeholder="Keperluan administrasi" /></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="btnSimpanSurat" data-action="save-surat">Simpan Surat</button>
+      <button type="button" class="btn btn-sm" data-toggle="formSurat">Tutup</button>
+    </div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>No. Surat</th><th>Tanggal</th><th>Pemohon</th><th>Jenis Surat</th><th>Status</th><th>Aksi</th></tr></thead>
+        <tbody id="tabelSurat"></tbody>
+      </table>
+    </div>
+    <div class="print-card" id="areaCetakSurat"></div>
+  </div>
+
+  <div class="panel no-print" id="panel-aduan">
+    <div class="toolbar">
+      <input type="text" class="input search" id="cariAduan" placeholder="Cari pelapor, kategori, lokasi..." />
+      <button type="button" class="btn btn-primary" data-toggle="formAduan">+ Catat Pengaduan</button>
+    </div>
+    <div class="form-box" id="formAduan">
+      <div class="form-grid">
+        <div class="field"><label>Nama Pelapor</label><input type="text" class="input" id="inNamaA" placeholder="Nama pelapor" /></div>
+        <div class="field"><label>Kategori</label><select class="input" id="inKategoriA"><option value="Infrastruktur & Jalan">Infrastruktur &amp; Jalan</option><option value="Kebersihan & Lingkungan">Kebersihan &amp; Lingkungan</option><option value="Bantuan Sosial">Bantuan Sosial</option></select></div>
+        <div class="field"><label>Lokasi</label><input type="text" class="input" id="inLokasiA" placeholder="RT/RW atau Dusun" /></div>
+        <div class="field"><label>Uraian</label><input type="text" class="input" id="inIsiA" placeholder="Ringkasan laporan warga" /></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="btnSimpanAduan" data-action="save-aduan">Simpan Aduan</button>
+      <button type="button" class="btn btn-sm" data-toggle="formAduan">Tutup</button>
+    </div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Pelapor</th><th>Kategori &amp; Lokasi</th><th>Uraian</th><th>Status</th><th>Ubah Status</th></tr></thead>
+        <tbody id="tabelAduan"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel no-print" id="panel-apbdes">
+    <div class="grid-4" id="boxApbdesRingkas"></div>
+    <div class="toolbar">
+      <strong style="font-size:14.5px;">Daftar Pos Anggaran APBDes</strong>
+      <button type="button" class="btn btn-primary" data-toggle="formApbdes">+ Tambah Pos Anggaran</button>
+    </div>
+    <div class="form-box" id="formApbdes">
+      <div class="form-grid">
+        <div class="field"><label>Bidang / Kegiatan</label><input type="text" class="input" id="inBidangB" placeholder="Pembangunan Jalan Desa" /></div>
+        <div class="field"><label>Sumber Dana</label><select class="input" id="inSumberB"><option value="Dana Desa (DD)">Dana Desa (DD)</option><option value="Alokasi Dana Desa (ADD)">Alokasi Dana Desa (ADD)</option><option value="PADes">PADes</option></select></div>
+        <div class="field"><label>Pagu (Rp)</label><input type="number" class="input" id="inPaguB" placeholder="250000000" /></div>
+        <div class="field"><label>Realisasi (Rp)</label><input type="number" class="input" id="inRealB" placeholder="175000000" /></div>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="btnSimpanApbdes" data-action="save-apbdes">Simpan Anggaran</button>
+      <button type="button" class="btn btn-sm" data-toggle="formApbdes">Tutup</button>
+    </div>
+    <div class="table-box">
+      <table>
+        <thead><tr><th>Bidang</th><th>Sumber</th><th>Pagu</th><th>Realisasi</th><th>Serapan</th><th>Aksi</th></tr></thead>
+        <tbody id="tabelApbdes"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel no-print" id="panel-profil">
+    <div class="grid-2">
+      <div class="card">
+        <h3 style="font-size:15px; margin-bottom:10px;">Identitas Desa</h3>
+        <div class="field" style="margin-bottom:8px;"><label>Nama Desa</label><input type="text" class="input" id="cfgNamaDesa" /></div>
+        <div class="field" style="margin-bottom:8px;"><label>Kecamatan &amp; Kabupaten</label><input type="text" class="input" id="cfgWilayah" /></div>
+        <div class="field" style="margin-bottom:10px;"><label>Nama Kepala Desa</label><input type="text" class="input" id="cfgKades" /></div>
+        <button type="button" class="btn btn-primary" id="btnSimpanProfil" data-action="save-profil">Simpan Identitas</button>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px; margin-bottom:10px;">Pulihkan Cadangan JSON</h3>
+        <p style="font-size:12.5px; color:#64748b; margin-bottom:8px;">Pilih berkas <strong>.json</strong> atau tempel teks JSON cadangan di bawah ini lalu klik <strong>Pulihkan Teks JSON</strong>.</p>
+        <input type="file" accept=".json,application/json,text/plain" class="input" id="inPulihkanJson" style="margin-bottom:8px;" />
+        <textarea class="input" id="teksPulihkanJson" rows="4" placeholder='Tempel isi JSON cadangan di sini...' style="margin-bottom:8px; font-family:monospace; font-size:12px;"></textarea>
+        <button type="button" class="btn btn-sm" id="btnPulihkanTeksJson" data-action="restore-text-json">Pulihkan Teks JSON</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var DATA_CONTOH = {
+    profil: { namaDesa: "Desa Sukamakmur", wilayah: "Kecamatan Ciomas, Kabupaten Bogor", kades: "H. Ahmad Suryana, S.IP" },
+    penduduk: [
+      { id: 1, nik: "3201291204880001", nama: "Budi Santoso", jk: "Laki-laki", dusun: "Dusun Melati RT 01/01", kerja: "Petani", status: "Tetap" },
+      { id: 2, nik: "3201295408920003", nama: "Siti Aminah", jk: "Perempuan", dusun: "Dusun Melati RT 02/01", kerja: "Guru", status: "Tetap" },
+      { id: 3, nik: "3201291903950002", nama: "Dedi Kurniawan", jk: "Laki-laki", dusun: "Dusun Kenanga RT 03/02", kerja: "Wiraswasta", status: "Tetap" },
+      { id: 4, nik: "3201296111000004", nama: "Rina Marlina", jk: "Perempuan", dusun: "Dusun Anggrek RT 01/03", kerja: "Mahasiswa", status: "Pendatang" }
+    ],
+    surat: [
+      { id: 1, nomor: "470/014/DS-SM/2026", tanggal: "2026-12-12", nik: "3201291204880001", nama: "Budi Santoso", jenis: "Surat Keterangan Usaha (SKU)", keperluan: "Pengajuan KUR Mikro", status: "Selesai" },
+      { id: 2, nomor: "474/015/DS-SM/2026", tanggal: "2026-12-14", nik: "3201296111000004", nama: "Rina Marlina", jenis: "Surat Keterangan Domisili", keperluan: "Administrasi Beasiswa", status: "Diproses" }
+    ],
+    aduan: [
+      { id: 1, tanggal: "2026-12-10", nama: "Hendra Wijaya", kategori: "Infrastruktur & Jalan", lokasi: "Dusun Kenanga", isi: "Lampu jalan umum padam di 3 titik.", status: "Ditindaklanjuti" },
+      { id: 2, tanggal: "2026-12-14", nama: "Nurhayati", kategori: "Kebersihan & Lingkungan", lokasi: "RT 02 RW 01", isi: "Saluran air tersumbat sampah ranting.", status: "Baru" }
+    ],
+    apbdes: [
+      { id: 1, bidang: "Penyelenggaraan Pemerintahan Desa", sumber: "Alokasi Dana Desa (ADD)", pagu: 420000000, realisasi: 378000000 },
+      { id: 2, bidang: "Pembangunan Infrastruktur Desa", sumber: "Dana Desa (DD)", pagu: 650000000, realisasi: 585000000 },
+      { id: 3, bidang: "Pembinaan Kemasyarakatan", sumber: "Dana Desa (DD)", pagu: 185000000, realisasi: 152000000 },
+      { id: 4, bidang: "Pemberdayaan UMKM Desa", sumber: "PADes", pagu: 140000000, realisasi: 112000000 }
+    ]
+  };
+
+  function salinData(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  var STORAGE_KEY = "PORTAL_DESA_MANDIRI_V1";
+  var dataAktif = muatAwal();
+
+  function muatAwal() {
+    try {
+      if (window.localStorage) {
+        var tersimpan = window.localStorage.getItem(STORAGE_KEY);
+        if (tersimpan) {
+          var parsed = JSON.parse(tersimpan);
+          if (parsed && parsed.profil && Array.isArray(parsed.penduduk) && Array.isArray(parsed.surat)) {
+            return parsed;
+          }
+        }
+      }
+    } catch (e) {}
+    return salinData(DATA_CONTOH);
+  }
+
+  function simpanLokal() {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(dataAktif));
+      }
+    } catch (e) {}
+  }
+
+  function tampilPesan(teks) {
+    var box = document.getElementById("infoPesan");
+    var label = document.getElementById("infoTeks");
+    if (!box || !label) return;
+    label.textContent = teks;
+    box.classList.add("show");
+  }
+
+  function formatRp(angka) {
+    return "Rp " + Number(angka || 0).toLocaleString("id-ID");
+  }
+
+  function bukaTab(namaTab) {
+    if (!namaTab) return;
+    var panels = document.querySelectorAll(".panel");
+    for (var i = 0; i < panels.length; i++) {
+      panels[i].classList.remove("active");
+    }
+    var btns = document.querySelectorAll(".tab-btn");
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].classList.toggle("active", btns[j].getAttribute("data-tab") === namaTab);
+    }
+    var target = document.getElementById("panel-" + namaTab);
+    if (target) {
+      target.classList.add("active");
+    }
+    tampilPesan("Tab aktif: " + namaTab.charAt(0).toUpperCase() + namaTab.slice(1));
+  }
+
+  function tampilDasbor() {
+    var totalPagu = 0, totalReal = 0;
+    for (var i = 0; i < dataAktif.apbdes.length; i++) {
+      totalPagu += Number(dataAktif.apbdes[i].pagu || 0);
+      totalReal += Number(dataAktif.apbdes[i].realisasi || 0);
+    }
+    var persen = totalPagu ? Math.round((totalReal / totalPagu) * 100) : 0;
+    var suratSelesai = 0;
+    for (var j = 0; j < dataAktif.surat.length; j++) {
+      if (dataAktif.surat[j].status === "Selesai") suratSelesai++;
+    }
+    var aduanAktif = 0;
+    for (var k = 0; k < dataAktif.aduan.length; k++) {
+      if (dataAktif.aduan[k].status !== "Selesai") aduanAktif++;
+    }
+
+    document.getElementById("boxStatistik").innerHTML =
+      '<div class="card"><div class="stat-lbl">Total Penduduk</div><div class="stat-num">' + dataAktif.penduduk.length + '</div><div class="stat-note">Warga terdaftar</div></div>' +
+      '<div class="card"><div class="stat-lbl">Layanan Surat</div><div class="stat-num">' + dataAktif.surat.length + '</div><div class="stat-note">' + suratSelesai + ' surat selesai</div></div>' +
+      '<div class="card"><div class="stat-lbl">Pengaduan Warga</div><div class="stat-num">' + dataAktif.aduan.length + '</div><div class="stat-note">' + aduanAktif + ' perlu tindak lanjut</div></div>' +
+      '<div class="card"><div class="stat-lbl">Serapan APBDes</div><div class="stat-num">' + persen + '%</div><div class="stat-note">' + esc(formatRp(totalReal)) + '</div></div>';
+
+    var htmlSurat = "";
+    for (var s = dataAktif.surat.length - 1; s >= Math.max(0, dataAktif.surat.length - 4); s--) {
+      var itemS = dataAktif.surat[s];
+      htmlSurat += '<div class="list-item"><div><strong>' + esc(itemS.nama) + '</strong><div style="font-size:12px;color:#64748b">' + esc(itemS.jenis) + ' &bull; ' + esc(itemS.nomor) + '</div></div><span class="badge ' + (itemS.status === "Selesai" ? "bg-green" : "bg-amber") + '">' + esc(itemS.status) + '</span></div>';
+    }
+    document.getElementById("boxSuratTerbaru").innerHTML = htmlSurat || '<p style="font-size:12.5px;color:#64748b;">Belum ada surat.</p>';
+
+    var htmlAduan = "";
+    for (var a = dataAktif.aduan.length - 1; a >= Math.max(0, dataAktif.aduan.length - 4); a--) {
+      var itemA = dataAktif.aduan[a];
+      htmlAduan += '<div class="list-item"><div><strong>' + esc(itemA.kategori) + '</strong><div style="font-size:12px;color:#64748b">' + esc(itemA.nama) + ' &mdash; ' + esc(itemA.lokasi) + '</div></div><span class="badge ' + (itemA.status === "Selesai" ? "bg-green" : "bg-blue") + '">' + esc(itemA.status) + '</span></div>';
+    }
+    document.getElementById("boxAduanTerbaru").innerHTML = htmlAduan || '<p style="font-size:12.5px;color:#64748b;">Belum ada pengaduan.</p>';
+  }
+
+  function tampilPenduduk() {
+    var q = (document.getElementById("cariPenduduk").value || "").toLowerCase();
+    var html = "";
+    for (var i = 0; i < dataAktif.penduduk.length; i++) {
+      var p = dataAktif.penduduk[i];
+      if ((p.nik + " " + p.nama + " " + p.dusun).toLowerCase().indexOf(q) === -1) continue;
+      html += '<tr><td>' + esc(p.nik) + '</td><td><strong>' + esc(p.nama) + '</strong></td><td>' + (p.jk === "Laki-laki" ? "L" : "P") + '</td><td>' + esc(p.dusun) + '</td><td>' + esc(p.kerja) + '</td><td><span class="badge ' + (p.status === "Tetap" ? "bg-green" : "bg-blue") + '">' + esc(p.status) + '</span></td><td><button type="button" class="btn btn-danger btn-sm" data-del-penduduk="' + esc(p.id) + '">Hapus</button></td></tr>';
+    }
+    document.getElementById("tabelPenduduk").innerHTML = html || '<tr><td colspan="7" style="color:#64748b;">Tidak ada data penduduk yang cocok.</td></tr>';
+  }
+
+  function tampilSurat() {
+    var q = (document.getElementById("cariSurat").value || "").toLowerCase();
+    var html = "";
+    for (var i = 0; i < dataAktif.surat.length; i++) {
+      var s = dataAktif.surat[i];
+      if ((s.nomor + " " + s.nama + " " + s.jenis).toLowerCase().indexOf(q) === -1) continue;
+      html += '<tr><td><strong>' + esc(s.nomor) + '</strong></td><td>' + esc(s.tanggal) + '</td><td>' + esc(s.nama) + '<br><small style="color:#64748b">' + esc(s.nik) + '</small></td><td>' + esc(s.jenis) + '</td><td><span class="badge ' + (s.status === "Selesai" ? "bg-green" : "bg-amber") + '">' + esc(s.status) + '</span></td><td><button type="button" class="btn btn-sm" data-cetak-surat="' + esc(s.id) + '">Cetak</button> ' + (s.status !== "Selesai" ? '<button type="button" class="btn btn-primary btn-sm" data-selesai-surat="' + esc(s.id) + '">Selesai</button>' : '') + '</td></tr>';
+    }
+    document.getElementById("tabelSurat").innerHTML = html || '<tr><td colspan="6" style="color:#64748b;">Tidak ada permohonan surat.</td></tr>';
+  }
+
+  function tampilAduan() {
+    var q = (document.getElementById("cariAduan").value || "").toLowerCase();
+    var html = "";
+    for (var i = 0; i < dataAktif.aduan.length; i++) {
+      var a = dataAktif.aduan[i];
+      if ((a.nama + " " + a.kategori + " " + a.lokasi + " " + a.isi).toLowerCase().indexOf(q) === -1) continue;
+      html += '<tr><td>' + esc(a.tanggal) + '</td><td><strong>' + esc(a.nama) + '</strong></td><td>' + esc(a.kategori) + '<br><small style="color:#64748b">' + esc(a.lokasi) + '</small></td><td>' + esc(a.isi) + '</td><td><span class="badge ' + (a.status === "Selesai" ? "bg-green" : a.status === "Ditindaklanjuti" ? "bg-amber" : "bg-red") + '">' + esc(a.status) + '</span></td><td><select class="input" data-status-aduan="' + esc(a.id) + '" style="padding:5px;width:auto;"><option value="Baru"' + (a.status === "Baru" ? " selected" : "") + '>Baru</option><option value="Ditindaklanjuti"' + (a.status === "Ditindaklanjuti" ? " selected" : "") + '>Ditindaklanjuti</option><option value="Selesai"' + (a.status === "Selesai" ? " selected" : "") + '>Selesai</option></select></td></tr>';
+    }
+    document.getElementById("tabelAduan").innerHTML = html || '<tr><td colspan="6" style="color:#64748b;">Belum ada pengaduan.</td></tr>';
+  }
+
+  function tampilApbdes() {
+    var paguTot = 0, realTot = 0, html = "";
+    for (var i = 0; i < dataAktif.apbdes.length; i++) {
+      var b = dataAktif.apbdes[i];
+      paguTot += Number(b.pagu || 0);
+      realTot += Number(b.realisasi || 0);
+      var pct = b.pagu ? Math.min(100, Math.round((b.realisasi / b.pagu) * 100)) : 0;
+      html += '<tr><td><strong>' + esc(b.bidang) + '</strong></td><td>' + esc(b.sumber) + '</td><td>' + esc(formatRp(b.pagu)) + '</td><td>' + esc(formatRp(b.realisasi)) + '</td><td><strong>' + pct + '%</strong><div class="bar-bg"><div class="bar-fill" style="width:' + pct + '%"></div></div></td><td><button type="button" class="btn btn-danger btn-sm" data-del-apbdes="' + esc(b.id) + '">Hapus</button></td></tr>';
+    }
+    document.getElementById("tabelApbdes").innerHTML = html || '<tr><td colspan="6" style="color:#64748b;">Belum ada pos anggaran.</td></tr>';
+    document.getElementById("boxApbdesRingkas").innerHTML =
+      '<div class="card"><div class="stat-lbl">Total Pagu</div><div class="stat-num" style="font-size:19px">' + esc(formatRp(paguTot)) + '</div></div>' +
+      '<div class="card"><div class="stat-lbl">Total Realisasi</div><div class="stat-num" style="font-size:19px;color:#0f766e">' + esc(formatRp(realTot)) + '</div></div>' +
+      '<div class="card"><div class="stat-lbl">Sisa Anggaran</div><div class="stat-num" style="font-size:19px">' + esc(formatRp(paguTot - realTot)) + '</div></div>';
+  }
+
+  function tampilSemua() {
+    document.getElementById("desaHeading").textContent = dataAktif.profil.namaDesa + " — Portal Administrasi Desa";
+    document.getElementById("wilayahSub").textContent = dataAktif.profil.wilayah + " • Kependudukan, Persuratan, Pengaduan & APBDes";
+    document.getElementById("cfgNamaDesa").value = dataAktif.profil.namaDesa;
+    document.getElementById("cfgWilayah").value = dataAktif.profil.wilayah;
+    document.getElementById("cfgKades").value = dataAktif.profil.kades;
+    tampilDasbor();
+    tampilPenduduk();
+    tampilSurat();
+    tampilAduan();
+    tampilApbdes();
+  }
+
+  function bukaEkspor(judul, teks) {
+    document.getElementById("judulEkspor").textContent = judul;
+    var area = document.getElementById("isiEkspor");
+    area.value = teks;
+    document.getElementById("kotakEkspor").classList.add("open");
+    area.focus();
+    area.select();
+    tampilPesan(judul + " siap disalin atau dipilih.");
+  }
+
+  function buatCsv() {
+    var lines = ["MODUL,KOLOM_1,KOLOM_2,KOLOM_3,KOLOM_4"];
+    for (var i = 0; i < dataAktif.penduduk.length; i++) {
+      var p = dataAktif.penduduk[i];
+      lines.push('PENDUDUK,"' + p.nik + '","' + p.nama + '","' + p.dusun + '","' + p.status + '"');
+    }
+    for (var j = 0; j < dataAktif.surat.length; j++) {
+      var s = dataAktif.surat[j];
+      lines.push('SURAT,"' + s.nomor + '","' + s.nama + '","' + s.jenis + '","' + s.status + '"');
+    }
+    for (var k = 0; k < dataAktif.aduan.length; k++) {
+      var a = dataAktif.aduan[k];
+      lines.push('ADUAN,"' + a.tanggal + '","' + a.nama + '","' + a.kategori + '","' + a.status + '"');
+    }
+    for (var m = 0; m < dataAktif.apbdes.length; m++) {
+      var b = dataAktif.apbdes[m];
+      lines.push('APBDES,"' + b.bidang + '","' + b.sumber + '","Pagu:' + b.pagu + '","Realisasi:' + b.realisasi + '"');
+    }
+    return lines.join("\n");
+  }
+
+  function terapkanJson(raw) {
+    var parsed = JSON.parse(raw);
+    if (!parsed || !parsed.profil || !Array.isArray(parsed.penduduk) || !Array.isArray(parsed.surat)) {
+      throw new Error("Struktur JSON tidak sesuai");
+    }
+    dataAktif = parsed;
+    simpanLokal();
+    tampilSemua();
+    tampilPesan("Data cadangan JSON berhasil dipulihkan.");
+  }
+
+  // Event delegation terpadu agar sentuhan pada tombol atau elemen anak selalu terpanggil
+  document.addEventListener("click", function(ev) {
+    var el = ev.target;
+    while (el && el !== document) {
+      if (el.hasAttribute("data-tab")) {
+        bukaTab(el.getAttribute("data-tab"));
+        return;
+      }
+      if (el.hasAttribute("data-toggle")) {
+        var idForm = el.getAttribute("data-toggle");
+        var formEl = document.getElementById(idForm);
+        if (formEl) {
+          formEl.classList.toggle("open");
+          tampilPesan(formEl.classList.contains("open") ? "Form dibuka." : "Form ditutup.");
+        }
+        return;
+      }
+      if (el.hasAttribute("data-del-penduduk")) {
+        var idP = Number(el.getAttribute("data-del-penduduk"));
+        dataAktif.penduduk = dataAktif.penduduk.filter(function(item) { return item.id !== idP; });
+        simpanLokal();
+        tampilSemua();
+        tampilPesan("Data warga dihapus.");
+        return;
+      }
+      if (el.hasAttribute("data-cetak-surat")) {
+        var idS = Number(el.getAttribute("data-cetak-surat"));
+        var targetS = null;
+        for (var i = 0; i < dataAktif.surat.length; i++) {
+          if (dataAktif.surat[i].id === idS) targetS = dataAktif.surat[i];
+        }
+        if (targetS) {
+          var area = document.getElementById("areaCetakSurat");
+          area.innerHTML =
+            '<div style="text-align:center;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:14px;">' +
+            '<div style="font-size:14px;font-weight:bold;">PEMERINTAH ' + esc(dataAktif.profil.wilayah.toUpperCase()) + '</div>' +
+            '<div style="font-size:17px;font-weight:bold;">KEPALA ' + esc(dataAktif.profil.namaDesa.toUpperCase()) + '</div>' +
+            '</div>' +
+            '<div style="text-align:center;margin-bottom:14px;"><strong><u>' + esc(targetS.jenis.toUpperCase()) + '</u></strong><br/>Nomor: ' + esc(targetS.nomor) + '</div>' +
+            '<p style="margin-bottom:10px;">Kepala ' + esc(dataAktif.profil.namaDesa) + ' menerangkan bahwa:</p>' +
+            '<p>Nama: <strong>' + esc(targetS.nama) + '</strong><br/>NIK: ' + esc(targetS.nik) + '<br/>Keperluan: ' + esc(targetS.keperluan) + '</p>' +
+            '<div style="margin-top:24px;text-align:right;">' + esc(dataAktif.profil.namaDesa.replace("Desa ", "")) + ', ' + esc(targetS.tanggal) + '<br/>Kepala ' + esc(dataAktif.profil.namaDesa) + '<br/><br/><br/><strong><u>' + esc(dataAktif.profil.kades) + '</u></strong></div>' +
+            '<div class="no-print" style="margin-top:14px;"><button type="button" class="btn btn-primary btn-sm" data-action="print-now">Cetak Halaman</button> <button type="button" class="btn btn-sm" data-action="close-print">Tutup</button></div>';
+          area.classList.add("open");
+          tampilPesan("Pratinjau surat " + targetS.nomor + " dibuka.");
+        }
+        return;
+      }
+      if (el.hasAttribute("data-selesai-surat")) {
+        var idSel = Number(el.getAttribute("data-selesai-surat"));
+        for (var j = 0; j < dataAktif.surat.length; j++) {
+          if (dataAktif.surat[j].id === idSel) dataAktif.surat[j].status = "Selesai";
+        }
+        simpanLokal();
+        tampilSemua();
+        tampilPesan("Status surat diperbarui menjadi Selesai.");
+        return;
+      }
+      if (el.hasAttribute("data-del-apbdes")) {
+        var idB = Number(el.getAttribute("data-del-apbdes"));
+        dataAktif.apbdes = dataAktif.apbdes.filter(function(item) { return item.id !== idB; });
+        simpanLokal();
+        tampilSemua();
+        tampilPesan("Pos anggaran dihapus.");
+        return;
+      }
+      if (el.hasAttribute("data-action")) {
+        var act = el.getAttribute("data-action");
+        if (act === "close-info") {
+          document.getElementById("infoPesan").classList.remove("show");
+        } else if (act === "close-export") {
+          document.getElementById("kotakEkspor").classList.remove("open");
+        } else if (act === "copy-export") {
+          var txt = document.getElementById("isiEkspor").value;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function() {
+              tampilPesan("Teks ekspor berhasil disalin ke clipboard.");
+            }).catch(function() {
+              tampilPesan("Silakan tekan dan tahan pada kotak teks untuk menyalin.");
+            });
+          } else {
+            tampilPesan("Silakan tekan dan tahan pada kotak teks untuk menyalin.");
+          }
+        } else if (act === "export-json") {
+          bukaEkspor("Cadangan Data JSON", JSON.stringify(dataAktif, null, 2));
+        } else if (act === "export-csv") {
+          bukaEkspor("Rekap Data CSV", buatCsv());
+        } else if (act === "reset-contoh") {
+          dataAktif = salinData(DATA_CONTOH);
+          simpanLokal();
+          tampilSemua();
+          tampilPesan("Data contoh dimuat ulang.");
+        } else if (act === "print-now") {
+          window.print();
+        } else if (act === "close-print") {
+          document.getElementById("areaCetakSurat").classList.remove("open");
+        } else if (act === "save-penduduk") {
+          var nik = document.getElementById("inNik").value.trim();
+          var nama = document.getElementById("inNamaP").value.trim();
+          if (!nik || !nama) { tampilPesan("Isi NIK dan Nama Lengkap terlebih dahulu."); return; }
+          dataAktif.penduduk.push({
+            id: Date.now(),
+            nik: nik,
+            nama: nama,
+            jk: document.getElementById("inJk").value,
+            dusun: document.getElementById("inDusun").value.trim() || "Dusun Melati RT 01/01",
+            kerja: document.getElementById("inKerja").value.trim() || "Wiraswasta",
+            status: document.getElementById("inStatusP").value
+          });
+          document.getElementById("inNik").value = "";
+          document.getElementById("inNamaP").value = "";
+          document.getElementById("formPenduduk").classList.remove("open");
+          simpanLokal();
+          tampilSemua();
+          tampilPesan("Warga baru ditambahkan: " + nama);
+        } else if (act === "save-surat") {
+          var nikS = document.getElementById("inNikS").value.trim();
+          var namaS = document.getElementById("inNamaS").value.trim();
+          if (!nikS || !namaS) { tampilPesan("Isi NIK dan Nama Pemohon terlebih dahulu."); return; }
+          var urut = String(dataAktif.surat.length + 1).padStart(3, "0");
+          dataAktif.surat.push({
+            id: Date.now(),
+            nomor: "470/" + urut + "/DS-SM/2026",
+            tanggal: "2026-12-15",
+            nik: nikS,
+            nama: namaS,
+            jenis: document.getElementById("inJenisS").value,
+            keperluan: document.getElementById("inKeperluanS").value.trim() || "Keperluan Administrasi",
+            status: "Diproses"
+          });
+          document.getElementById("inNikS").value = "";
+          document.getElementById("inNamaS").value = "";
+          document.getElementById("inKeperluanS").value = "";
+          document.getElementById("formSurat").classList.remove("open");
+          simpanLokal();
+          tampilSemua();
+          tampilPesan("Permohonan surat berhasil dibuat.");
+        } else if (act === "save-aduan") {
+          var namaA = document.getElementById("inNamaA").value.trim();
+          var isiA = document.getElementById("inIsiA").value.trim();
+          if (!namaA || !isiA) { tampilPesan("Isi Nama Pelapor dan Uraian pengaduan."); return; }
+          dataAktif.aduan.push({
+            id: Date.now(),
+            tanggal: "2026-12-15",
+            nama: namaA,
+            kategori: document.getElementById("inKategoriA").value,
+            lokasi: document.getElementById("inLokasiA").value.trim() || "Wilayah Desa",
+            isi: isiA,
+            status: "Baru"
+          });
+          document.getElementById("inNamaA").value = "";
+          document.getElementById("inLokasiA").value = "";
+          document.getElementById("inIsiA").value = "";
+          document.getElementById("formAduan").classList.remove("open");
+          simpanLokal();
+          tampilSemua();
+          tampilPesan("Pengaduan warga tercatat.");
+        } else if (act === "save-apbdes") {
+          var bidang = document.getElementById("inBidangB").value.trim();
+          var pagu = Number(document.getElementById("inPaguB").value || 0);
+          var real = Number(document.getElementById("inRealB").value || 0);
+          if (!bidang || !pagu) { tampilPesan("Isi Bidang dan Pagu Anggaran."); return; }
+          dataAktif.apbdes.push({
+            id: Date.now(),
+            bidang: bidang,
+            sumber: document.getElementById("inSumberB").value,
+            pagu: pagu,
+            realisasi: real
+          });
+          document.getElementById("inBidangB").value = "";
+          document.getElementById("inPaguB").value = "";
+          document.getElementById("inRealB").value = "";
+          document.getElementById("formApbdes").classList.remove("open");
+          simpanLokal();
+          tampilSemua();
+          tampilPesan("Pos anggaran APBDes ditambahkan.");
+        } else if (act === "save-profil") {
+          dataAktif.profil.namaDesa = document.getElementById("cfgNamaDesa").value.trim() || "Desa Sukamakmur";
+          dataAktif.profil.wilayah = document.getElementById("cfgWilayah").value.trim() || "Kecamatan Ciomas, Kabupaten Bogor";
+          dataAktif.profil.kades = document.getElementById("cfgKades").value.trim() || "Kepala Desa";
+          simpanLokal();
+          tampilSemua();
+          tampilPesan("Identitas desa diperbarui.");
+        } else if (act === "restore-text-json") {
+          try {
+            terapkanJson(document.getElementById("teksPulihkanJson").value);
+          } catch (err) {
+            tampilPesan("Teks JSON tidak valid atau struktur datanya kurang lengkap.");
+          }
+        }
+        return;
+      }
+      el = el.parentNode;
+    }
+  });
+
+  document.addEventListener("change", function(ev) {
+    var target = ev.target;
+    if (target && target.hasAttribute("data-status-aduan")) {
+      var idA = Number(target.getAttribute("data-status-aduan"));
+      var nilaiBaru = target.value;
+      for (var i = 0; i < dataAktif.aduan.length; i++) {
+        if (dataAktif.aduan[i].id === idA) dataAktif.aduan[i].status = nilaiBaru;
+      }
+      simpanLokal();
+      tampilSemua();
+      tampilPesan("Status pengaduan diubah ke " + nilaiBaru + ".");
+    } else if (target && target.id === "inPulihkanJson") {
+      var file = target.files && target.files[0];
+      if (!file || typeof FileReader === "undefined") return;
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          terapkanJson(e.target.result);
+        } catch (err) {
+          tampilPesan("Berkas JSON tidak valid.");
+        }
+      };
+      reader.readAsText(file);
+    }
+  });
+
+  document.getElementById("cariPenduduk").addEventListener("input", tampilPenduduk);
+  document.getElementById("cariSurat").addEventListener("input", tampilSurat);
+  document.getElementById("cariAduan").addEventListener("input", tampilAduan);
+
+  tampilSemua();
+})();
+</script>
+</body>
+</html>
