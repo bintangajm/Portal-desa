@@ -427,9 +427,9 @@
       <div class="hero-main">
         <div class="emblem-box">
           <img
-            src="./logo-jogja.png"
+            id="logoJogjaImg"
             alt="Lambang Daerah Istimewa Yogyakarta"
-            onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Coat_of_arms_of_Yogyakarta.svg/240px-Coat_of_arms_of_Yogyakarta.svg.png';}else{this.style.display='none';this.parentElement.innerHTML='<span style=\'font-weight:800;font-size:0.7rem;color:#146c43;text-align:center;line-height:1.1;\'>PROV.<br/>DIY</span>';}"
+            onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'font-weight:800;font-size:0.7rem;color:#146c43;text-align:center;line-height:1.1;\'>PROV.<br/>DIY</span>';"
           />
         </div>
         <div>
@@ -457,6 +457,13 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    const LOGO_JOGJA_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260"><path d="M110 8l8 16 18 3-13 13 3 18-16-8-16 8 3-18-13-13 18-3z" fill="#e5b828" stroke="#111" stroke-width="2.5"/><path d="M55 48c-28 24-42 62-36 102 4 26 17 48 35 64l13-12c-15-14-25-33-28-55-5-33 7-64 29-84z" fill="#78b833" stroke="#111" stroke-width="2.5"/><circle cx="38" cy="70" r="6" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="27" cy="96" r="6" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="25" cy="124" r="6" fill="#fff" stroke="#111" stroke-width="2"/><circle cx="31" cy="152" r="6" fill="#fff" stroke="#111" stroke-width="2"/><path d="M165 48c28 24 42 62 36 102-4 26-17 48-35 64l-13-12c15-14 25-33 28-55 5-33-7-64-29-84z" fill="#f2c318" stroke="#111" stroke-width="2.5"/><circle cx="110" cy="126" r="64" fill="#d92b2b" stroke="#111" stroke-width="3.5"/><path d="M74 114c-8-18-4-38 8-48-2 15 5 26 14 32-4-16 4-30 14-36-2 17 4 30 14 38-2-18 8-32 20-38-4 18 2 34 12 44-10 12-26 18-42 18s-32-6-42-18c6-6 10-16 6-26z" fill="#e2b434" stroke="#111" stroke-width="2"/><path d="M146 114c8-18 4-38-8-48 2 15-5 26-14 32 4-16-4-30-14-36 2 17-4 30-14 38 2-18-8-32-20-38 4 18-2 34-12 44 10 12 26 18 42 18s32-6 42-18c-6-6-10-16-6-26z" fill="#e2b434" stroke="#111" stroke-width="2"/><path d="M104 188V84h12v104z" fill="#fff" stroke="#111" stroke-width="2.5"/><path d="M97 84h26l-5-12h-16z" fill="#e2b434" stroke="#111" stroke-width="2"/><path d="M104 72c0-7 6-12 6-16 0 4 6 9 6 16z" fill="#fff" stroke="#111" stroke-width="2"/><path d="M82 188h56v14H82z" fill="#d7ab32" stroke="#111" stroke-width="2.5"/><path d="M62 204c18-6 36-4 48 4 12-8 30-10 48-4l8 38c-16-6-32-6-46 2-14-8-30-8-46-2z" fill="#f7f4e8" stroke="#111" stroke-width="2.5"/><text x="110" y="232" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="800" letter-spacing="1.5" fill="#111">YOGYAKARTA</text></svg>`;
+
+    const logoEl = document.getElementById("logoJogjaImg");
+    if (logoEl) {
+      logoEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(LOGO_JOGJA_SVG);
+    }
+
     const API_URL = "https://script.google.com/macros/s/AKfycbzjIU9ldQEA8tzreTf7SABXkqDjcTXCZ7V15pJ6Ai2LTqsaG-H2-VOczZCfq9-Xk4Y7/exec";
     const STORAGE_KEY = "portal_desa_sukamakmur_v4";
     const DEFAULT_DATA = {
