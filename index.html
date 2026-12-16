@@ -7,7 +7,7 @@
   <style>
     :root {
       --bg: #edf4ef;
-      --bg-grad: radial-gradient(circle at top right, #dceee3 0%, #edf4ef 45%, #e8f0ec 100%);
+      --bg-grad: radial-gradient(circle at top right, #d7ede0 0%, #edf4ef 48%, #e6efe9 100%);
       --surface: #ffffff;
       --surface-soft: #f5f9f6;
       --text: #13241c;
@@ -18,6 +18,8 @@
       --primary-soft: #e3f3eb;
       --accent: #0f5ec4;
       --accent-soft: #e7f0fe;
+      --amber: #b45309;
+      --amber-soft: #fef3c7;
       --wa: #16804d;
       --wa-soft: #e5f6ed;
       --border: #d5e4dc;
@@ -32,6 +34,8 @@
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -44,13 +48,13 @@
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 18px 14px 72px;
+      padding: 18px 14px 74px;
     }
 
     .hero-card {
       background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-mid) 100%);
       color: #fff;
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 22px 20px;
       box-shadow: 0 16px 34px rgba(11, 70, 43, 0.18);
       margin-bottom: 16px;
@@ -61,12 +65,12 @@
     .hero-card::after {
       content: "";
       position: absolute;
-      width: 240px;
-      height: 240px;
+      width: 250px;
+      height: 250px;
       right: -70px;
-      top: -80px;
+      top: -85px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.08);
       pointer-events: none;
     }
 
@@ -85,7 +89,7 @@
       align-items: center;
       gap: 6px;
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       color: #fff;
       padding: 5px 12px;
       border-radius: 999px;
@@ -97,8 +101,8 @@
     .sync-pill {
       font-size: 0.76rem;
       font-weight: 600;
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       padding: 5px 12px;
       border-radius: 999px;
     }
@@ -134,7 +138,7 @@
 
     .hero-title {
       margin: 0 0 4px;
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.2;
@@ -143,7 +147,29 @@
     .hero-sub {
       margin: 0;
       font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.92);
+      color: rgba(255, 255, 255, 0.93);
+    }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-hero-solid {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    .btn-hero-ghost {
+      background: rgba(255, 255, 255, 0.15);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
     }
 
     .hero-meta {
@@ -180,7 +206,7 @@
 
     .tab-btn {
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       color: var(--text);
       padding: 9px 15px;
       border-radius: 999px;
@@ -226,7 +252,7 @@
 
     .flow-grid {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
       margin-bottom: 14px;
     }
@@ -238,8 +264,8 @@
     .flow-step {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 12px 14px;
+      border-radius: 16px;
+      padding: 13px 14px;
       box-shadow: var(--shadow-sm);
     }
 
@@ -248,7 +274,7 @@
       background: var(--primary-soft);
       color: var(--primary-dark);
       font-weight: 800;
-      font-size: 0.75rem;
+      font-size: 0.73rem;
       padding: 2px 9px;
       border-radius: 999px;
       margin-bottom: 6px;
@@ -271,7 +297,11 @@
       border-radius: var(--radius);
       padding: 16px;
       box-shadow: var(--shadow);
+      border-top: 4px solid var(--primary);
     }
+
+    .stat-card.accent-top { border-top-color: var(--accent); }
+    .stat-card.amber-top { border-top-color: var(--amber); }
 
     .stat-label {
       font-size: 0.74rem;
@@ -377,6 +407,7 @@
 
     .list-item {
       border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
       border-radius: 14px;
       padding: 13px 14px;
       margin-bottom: 10px;
@@ -466,6 +497,27 @@
       color: var(--text);
     }
 
+    .service-chips {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .service-chip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 0.8rem;
+    }
+
+    .service-chip strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+    }
+
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -520,6 +572,20 @@
       margin-top: 24px;
     }
 
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
     .toast {
       position: fixed;
       bottom: 18px;
@@ -560,10 +626,15 @@
           <p class="hero-sub" id="villageSub">Pengajuan Surat, Pengaduan &amp; Transparansi APBDes</p>
         </div>
       </div>
+      <div class="quick-actions">
+        <button type="button" class="btn btn-sm btn-hero-solid" onclick="jumpToSection('layanan', 'formSuratCard')">Ajukan Surat</button>
+        <button type="button" class="btn btn-sm btn-hero-ghost" onclick="jumpToSection('layanan', 'formAduanCard')">Kirim Pengaduan</button>
+        <button type="button" class="btn btn-sm btn-hero-ghost" onclick="switchTab('pantau')">Cek Status Tiket</button>
+      </div>
       <div class="hero-meta">
         <div><strong>Jam Layanan:</strong> <span id="heroHours">Senin–Jumat, 08.00–15.00 WIB</span></div>
         <div><strong>Kontak Desa:</strong> <span id="heroContact">0812-3456-7890</span></div>
-        <div><strong>Lokasi:</strong> <span id="heroAddress">Jl. Raya Sukamakmur No. 12</span></div>
+        <div><strong>Lokasi:</strong> <span id="heroAddress">Jl. Balai Desa No. 12</span></div>
       </div>
     </div>
 
@@ -578,6 +649,9 @@
 
     <div class="footer-note" id="footerNote">
       Sistem Informasi Layanan Desa • Terhubung dengan Google Sheets &amp; WhatsApp Layanan
+      <div class="footer-links">
+        <a href="admin.html">Panel Perangkat Desa (Admin)</a>
+      </div>
     </div>
   </div>
 
@@ -746,6 +820,14 @@
       render();
     }
 
+    function jumpToSection(tab, targetId) {
+      switchTab(tab);
+      setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 40);
+    }
+
     function jumpToPantauWithQuery(q) {
       searchQuery = String(q || "").trim().toLowerCase();
       statusFilter = "SEMUA";
@@ -848,7 +930,6 @@
       document.getElementById("heroHours").textContent = db.profile.hours || "Senin–Jumat, 08.00–15.00 WIB";
       document.getElementById("heroContact").textContent = db.profile.contact;
       document.getElementById("heroAddress").textContent = db.profile.address;
-      document.getElementById("footerNote").textContent = `${db.profile.name} • Sistem Informasi Pelayanan Publik, Pengaduan & Transparansi Anggaran`;
 
       const totalBudget = db.apbdes.reduce((s, a) => s + Number(a.budget || 0), 0);
       const totalRealized = db.apbdes.reduce((s, a) => s + Number(a.realized || 0), 0);
@@ -901,12 +982,12 @@
               <div class="stat-value">${db.letters.length}</div>
               <div class="stat-sub">Permohonan tercatat</div>
             </div>
-            <div class="stat-card">
+            <div class="stat-card amber-top">
               <div class="stat-label">Pengaduan Warga</div>
               <div class="stat-value">${db.complaints.length}</div>
               <div class="stat-sub">${openComp} perlu tindak lanjut</div>
             </div>
-            <div class="stat-card">
+            <div class="stat-card accent-top">
               <div class="stat-label">Serapan APBDes</div>
               <div class="stat-value">${pct}%</div>
               <div class="stat-sub">${formatRupiah(totalRealized)}</div>
@@ -914,10 +995,11 @@
           </div>
 
           <div class="grid-2">
-            <div class="card">
+            <div class="card" id="formSuratCard">
               <h3 class="section-title">Ajukan Surat Mandiri</h3>
-              <div class="guide-box">
-                Siapkan fotokopi KTP, KK, dan surat pengantar RT/RW saat pengambilan berkas fisik di kantor desa.
+              <div class="service-chips">
+                <div class="service-chip"><strong>Domisili &amp; SKCK</strong>KTP, KK &amp; pengantar RT/RW</div>
+                <div class="service-chip"><strong>SKU &amp; SKTM</strong>KTP, KK &amp; data pendukung</div>
               </div>
               <form onsubmit="submitLetter(event)">
                 <div class="form-group">
@@ -947,7 +1029,7 @@
               ${waCard}
             </div>
 
-            <div class="card">
+            <div class="card" id="formAduanCard">
               <h3 class="section-title">Kirim Pengaduan Warga</h3>
               <div class="guide-box">
                 Laporkan masalah lingkungan, jalan, penerangan, atau pelayanan publik dengan mencantumkan lokasi RT/RW yang jelas.
