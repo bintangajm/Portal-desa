@@ -437,6 +437,16 @@
       color: var(--primary-dark);
     }
 
+    .info-box {
+      background: var(--accent-soft);
+      border: 1px solid #c7dafc;
+      border-radius: 12px;
+      padding: 11px 13px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text);
+    }
+
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -554,6 +564,10 @@
         contact: "0812-3456-7890",
         waAdmin: "6281234567890"
       },
+      announcements: [
+        { title: "Pelayanan Administrasi & Pengambilan Surat", date: "Senin–Jumat", desc: "Pengajuan surat mandiri dapat dilakukan setiap hari; pengambilan berkas fisik dilayani pukul 08.00–15.00 WIB dengan membawa syarat asli/fotokopi." },
+        { title: "Saluran Pengaduan Lingkungan & Jalan", date: "Aktif", desc: "Sertakan detail lokasi RT/RW atau nama jalan serta kondisi terbaru agar tim perangkat desa dapat menindaklanjuti lebih cepat." }
+      ],
       residents: [
         { id: "W01", nik: "3201011205880001", name: "Ahmad Fauzi", rtRw: "RT 01 / RW 02", address: "Kp. Sukamakmur", job: "Wiraswasta" },
         { id: "W02", nik: "3201015408920002", name: "Rina Marlina", rtRw: "RT 03 / RW 01", address: "Kp. Ciomas Hilir", job: "Guru" },
@@ -583,7 +597,12 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
-        return { ...fallback, ...parsed, profile: { ...fallback.profile, ...(parsed.profile || {}) } };
+        return {
+          ...fallback,
+          ...parsed,
+          profile: { ...fallback.profile, ...(parsed.profile || {}) },
+          announcements: Array.isArray(parsed.announcements) && parsed.announcements.length ? parsed.announcements : fallback.announcements
+        };
       } catch (e) {
         return cloneDefault();
       }
@@ -614,7 +633,12 @@
         const remote = await res.json();
         if (remote && !remote.empty && remote.profile) {
           const fallback = cloneDefault();
-          db = { ...fallback, ...remote, profile: { ...fallback.profile, ...(remote.profile || {}) } };
+          db = {
+            ...fallback,
+            ...remote,
+            profile: { ...fallback.profile, ...(remote.profile || {}) },
+            announcements: Array.isArray(remote.announcements) && remote.announcements.length ? remote.announcements : fallback.announcements
+          };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
           render();
         }
@@ -685,6 +709,12 @@
       currentTab = tab;
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
       render();
+    }
+
+    function jumpToPantauWithQuery(q) {
+      searchQuery = String(q || "").trim().toLowerCase();
+      statusFilter = "SEMUA";
+      switchTab("pantau");
     }
 
     function updateSearch(val) {
@@ -785,6 +815,7 @@
             <a class="btn btn-sm btn-wa" href="${escapeHtml(sessionWaLink)}" target="_blank" rel="noopener">Buka WhatsApp Admin</a>
             <button type="button" class="btn btn-sm" onclick="copyText(sessionTicketCode, 'Kode tiket')">Salin Kode</button>
             <button type="button" class="btn btn-sm" onclick="copyText(sessionSummaryText, 'Ringkasan')">Salin Ringkasan</button>
+            <button type="button" class="btn btn-sm" onclick="jumpToPantauWithQuery(sessionTicketCode)">Cek Status Tiket</button>
           </div>
         </div>
       ` : "";
@@ -898,6 +929,19 @@
               ${waCard}
             </div>
           </div>
+
+          <div class="card">
+            <h3 class="section-title">Informasi &amp; Pengumuman Desa</h3>
+            ${db.announcements.map(a => `
+              <div class="list-item">
+                <div>
+                  <div class="item-title">${escapeHtml(a.title)}</div>
+                  <div class="item-detail">${escapeHtml(a.desc)}</div>
+                </div>
+                <span class="badge badge-info">${escapeHtml(a.date)}</span>
+              </div>
+            `).join("")}
+          </div>
         `;
         return;
       }
@@ -932,7 +976,7 @@
         document.getElementById("content").innerHTML = `
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-              <label for="searchBox" style="margin:0;">Cari Kode Tiket, Nama, NIK, Jenis Surat, atau Lokasi</label>
+              <label for="searchBox" style="margin:0;">Cek Cepat Kode Tiket, Nama, NIK, Jenis Surat, atau Lokasi</label>
               <button class="btn btn-sm" onclick="syncFromCloud()">Muat Data Terbaru</button>
             </div>
             <input id="searchBox" value="${escapeHtml(searchQuery)}" oninput="updateSearch(this.value)" placeholder="Contoh: SRT-2026-01, ADU-01, atau nama warga..." />
@@ -940,6 +984,9 @@
               <button type="button" class="filter-chip ${statusFilter === "SEMUA" ? "active" : ""}" onclick="setFilter('SEMUA')">Semua Status</button>
               <button type="button" class="filter-chip ${statusFilter === "AKTIF" ? "active" : ""}" onclick="setFilter('AKTIF')">Sedang Diproses / Baru</button>
               <button type="button" class="filter-chip ${statusFilter === "SELESAI" ? "active" : ""}" onclick="setFilter('SELESAI')">Selesai</button>
+            </div>
+            <div class="info-box">
+              <strong>Keterangan Status:</strong> <em>Diajukan Warga / Baru</em> = menunggu verifikasi admin • <em>Diproses / Ditindaklanjuti</em> = sedang dikerjakan perangkat desa • <em>Selesai</em> = siap diambil/ditutup.
             </div>
           </div>
 
