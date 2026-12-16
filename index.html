@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Desa Sukamakmur — Portal Layanan Warga</title>
+  <title>Portal Layanan Warga Desa</title>
   <style>
     :root {
       --bg: #edf4ef;
@@ -224,6 +224,47 @@
       .grid-2 { grid-template-columns: 1fr 1fr; }
     }
 
+    .flow-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 720px) {
+      .flow-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .flow-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-num {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.75rem;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .flow-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .flow-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     .stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -267,6 +308,12 @@
       font-weight: 600;
       margin-bottom: 5px;
       color: var(--text);
+    }
+
+    .field-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     input, select, textarea {
@@ -344,6 +391,7 @@
 
     .item-title { font-weight: 700; margin-bottom: 2px; }
     .item-meta { font-size: 0.84rem; color: var(--muted); }
+    .item-detail { font-size: 0.84rem; color: var(--text); margin-top: 5px; }
 
     .badge {
       display: inline-block;
@@ -362,9 +410,21 @@
       background: var(--wa-soft);
       border: 1px solid #b5e3c9;
       border-radius: 12px;
-      padding: 11px 13px;
+      padding: 12px 13px;
       margin-top: 12px;
       font-size: 0.85rem;
+    }
+
+    .ticket-code {
+      display: inline-block;
+      background: #ffffff;
+      border: 1px solid #9fd4b6;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 2px 8px;
+      border-radius: 8px;
+      margin: 4px 0;
     }
 
     .guide-box {
@@ -374,6 +434,30 @@
       padding: 10px 13px;
       margin-bottom: 13px;
       font-size: 0.84rem;
+      color: var(--primary-dark);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
       color: var(--primary-dark);
     }
 
@@ -427,20 +511,20 @@
       <div class="hero-main">
         <div class="emblem-box">
           <img
-            src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20220%20260%27%3E%3Cpath%20d%3D%27M110%208l8%2016%2018%203-13%2013%203%2018-16-8-16%208%203-18-13-13%2018-3z%27%20fill%3D%27%23e5b828%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Cpath%20d%3D%27M55%2048c-28%2024-42%2062-36%20102%204%2026%2017%2048%2035%2064l13-12c-15-14-25-33-28-55-5-33%207-64%2029-84z%27%20fill%3D%27%2378b833%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2770%27%20r%3D%276%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%2796%27%20r%3D%276%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%27124%27%20r%3D%276%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%2731%27%20cy%3D%27152%27%20r%3D%276%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M165%2048c28%2024%2042%2062%2036%20102-4%2026-17%2048-35%2064l-13-12c15-14%2025-33%2028-55%205-33-7-64-29-84z%27%20fill%3D%27%23f2c318%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%27126%27%20r%3D%2764%27%20fill%3D%27%23d92b2b%27%20stroke%3D%27%23111%27%20stroke-width%3D%273.5%27%2F%3E%3Cpath%20d%3D%27M74%20114c-8-18-4-38%208-48-2%2015%205%2026%2014%2032-4-16%204-30%2014-36-2%2017%204%2030%2014%2038-2-18%208-32%2020-38-4%2018%202%2034%2012%2044-10%2012-26%2018-42%2018s-32-6-42-18c6-6%2010-16%206-26z%27%20fill%3D%27%23e2b434%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M146%20114c8-18%204-38-8-48%202%2015-5%2026-14%2032%204-16-4-30-14-36%202%2017-4%2030-14%2038%202-18-8-32-20-38%204%2018-2%2034-12%2044%2010%2012%2026%2018%2042%2018s32-6%2042-18c6-6-10-16-6-26z%27%20fill%3D%27%23e2b434%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M104%20188V84h12v104z%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Cpath%20d%3D%27M97%2084h26l-5-12h-16z%27%20fill%3D%27%23e2b434%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M104%2072c0-7%206-12%206-16%200%204%206%209%206%2016z%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M82%20188h56v14H82z%27%20fill%3D%27%23d7ab32%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Cpath%20d%3D%27M62%20204c18-6%2036-4%2048%204%2012-8%2030-10%2048-4l8%2038c-16-6-32-6-46%202-14-8-30-8-46-2z%27%20fill%3D%27%23f7f4e8%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Ctext%20x%3D%27110%27%20y%3D%27232%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2714%27%20font-weight%3D%27800%27%20letter-spacing%3D%271.5%27%20fill%3D%27%23111%27%3EYOGYAKARTA%3C%2Ftext%3E%3C%2Fsvg%3E"
+            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMjAgMTQwJz48cmVjdCB3aWR0aD0nMTIwJyBoZWlnaHQ9JzE0MCcgZmlsbD0nI2Y1ZjlZjYnLz48Y2lyY2xlIGN4PSc2MCcgY3k9JzU4JyByPSczOCcgZmlsbD0nI2Q5MmIyYicgc3Ryb2tlPScjMTExJyBzdHJva2Utd2lkdGg9JzMnLz48cmVjdCB4PSc1NCcgY3k9JzI4JyB3aWR0aD0nMTInIGhlaWdodD0nNTMnIGZpbGw9JyNmZmYnIHN0cm9rZT0nIzExMScgc3Ryb2tlLXdpZHRoPScyJy8+PHJlY3QgeD0nMzgnIHk9JzEwNCcgY3k9JzQ0JyBoZWlnaHQ9JzIyJyBmaWxsPSvol2UyYjQzNCcgc3Ryb2tlPScjMTExJyBzdHJva2Utd2lkdGg9JzInLz48dGV4dCB4PSc2MCcgdz0nMTI2JyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC1zaXplPScxMScgZm9udC13ZWlnaHQ9JzgwMCcgZmlsbD0nIzExMSc+WU9HWUFLQVJUQTwvdGV4dD48L3N2Zz4="
             alt="Lambang Daerah Istimewa Yogyakarta"
             onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'font-weight:800;font-size:0.7rem;color:#146c43;text-align:center;line-height:1.1;\'>PROV.<br/>DIY</span>';"
           />
         </div>
         <div>
           <h1 class="hero-title" id="villageName">Desa Sukamakmur</h1>
-          <p class="hero-sub" id="villageSub">Kecamatan Ciomas, Kabupaten Bogor • Pengajuan Surat, Pengaduan &amp; Transparansi APBDes</p>
+          <p class="hero-sub" id="villageSub">Pengajuan Surat, Pengaduan &amp; Transparansi APBDes</p>
         </div>
       </div>
       <div class="hero-meta">
         <div><strong>Jam Layanan:</strong> Senin–Jumat, 08.00–15.00 WIB</div>
         <div><strong>Kontak Desa:</strong> <span id="heroContact">0812-3456-7890</span></div>
-        <div><strong>Lokasi:</strong> <span id="heroAddress">Jl. Raya Sukamakmur No. 12, Ciomas</span></div>
+        <div><strong>Lokasi:</strong> <span id="heroAddress">Jl. Raya Sukamakmur No. 12</span></div>
       </div>
     </div>
 
@@ -508,8 +592,11 @@
     let db = loadLocalData();
     let currentTab = "layanan";
     let searchQuery = "";
+    let statusFilter = "SEMUA";
     let sessionWaLink = "";
     let sessionWaLabel = "";
+    let sessionTicketCode = "";
+    let sessionSummaryText = "";
 
     function setSyncBadge(text) {
       const el = document.getElementById("syncStatus");
@@ -569,6 +656,25 @@
       showToast._t = setTimeout(() => { el.style.display = "none"; }, 2500);
     }
 
+    async function copyText(text, label) {
+      if (!text) return;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast(`${label} disalin`);
+      } catch (e) {
+        showToast(`Kode: ${text}`);
+      }
+    }
+
     function buildWaUrl(text) {
       let digits = String(db.profile.waAdmin || "").replace(/\D/g, "");
       if (digits.startsWith("0")) digits = "62" + digits.slice(1);
@@ -586,12 +692,22 @@
       render();
     }
 
+    function setFilter(val) {
+      statusFilter = val;
+      render();
+    }
+
     async function submitLetter(e) {
       e.preventDefault();
       const applicant = document.getElementById("lName").value.trim();
-      const nik = document.getElementById("lNik").value.trim();
+      const nikRaw = document.getElementById("lNik").value.replace(/\D/g, "");
       const type = document.getElementById("lType").value;
       const purpose = document.getElementById("lPurpose").value.trim();
+      if (nikRaw.length !== 16) {
+        showToast("NIK harus 16 digit angka");
+        return;
+      }
+
       const idx = String(db.letters.length + 1).padStart(2, "0");
       const date = new Date().toISOString().slice(0, 10);
       const code = "SRT-2026-" + idx;
@@ -599,7 +715,7 @@
       db.letters.unshift({
         id: code,
         applicant,
-        nik,
+        nik: nikRaw,
         type,
         number: `475/0${idx}/DS-SM/2026`,
         purpose,
@@ -607,12 +723,14 @@
         date
       });
 
-      const msg = `Halo Admin ${db.profile.name}, saya mengajukan surat:\n- Kode: ${code}\n- Nama: ${applicant}\n- NIK: ${nik}\n- Jenis: ${type}\n- Keperluan: ${purpose}\n- Tanggal: ${date}`;
+      const msg = `Halo Admin ${db.profile.name}, saya mengajukan surat:\n- Kode: ${code}\n- Nama: ${applicant}\n- NIK: ${nikRaw}\n- Jenis: ${type}\n- Keperluan: ${purpose}\n- Tanggal: ${date}`;
+      sessionTicketCode = code;
+      sessionSummaryText = msg;
       sessionWaLink = buildWaUrl(msg);
       sessionWaLabel = `Kirim Pengajuan Surat ${code} (${applicant}) ke WhatsApp Admin`;
       e.target.reset();
       render();
-      showToast("Pengajuan surat tersimpan");
+      showToast(`Pengajuan ${code} tersimpan`);
       await saveData();
     }
 
@@ -637,11 +755,13 @@
       });
 
       const msg = `Halo Admin ${db.profile.name}, pengaduan warga:\n- Kode: ${code}\n- Pelapor: ${reporter}\n- Lokasi: ${location}\n- Kategori: ${category}\n- Uraian: ${detail}\n- Tanggal: ${date}`;
+      sessionTicketCode = code;
+      sessionSummaryText = msg;
       sessionWaLink = buildWaUrl(msg);
       sessionWaLabel = `Kirim Pengaduan ${code} (${category}) ke WhatsApp Admin`;
       e.target.reset();
       render();
-      showToast("Pengaduan warga tersimpan");
+      showToast(`Pengaduan ${code} tersimpan`);
       await saveData();
     }
 
@@ -658,16 +778,42 @@
 
       const waCard = sessionWaLink ? `
         <div class="wa-box">
-          <strong>Tautan WhatsApp Admin siap:</strong><br/>
+          <strong>Permohonan tercatat — Kode Tiket:</strong>
+          <div class="ticket-code">${escapeHtml(sessionTicketCode)}</div><br/>
           <span class="item-meta">${escapeHtml(sessionWaLabel)}</span>
-          <div style="margin-top: 8px;">
+          <div style="margin-top: 8px; display:flex; flex-wrap:wrap; gap:6px;">
             <a class="btn btn-sm btn-wa" href="${escapeHtml(sessionWaLink)}" target="_blank" rel="noopener">Buka WhatsApp Admin</a>
+            <button type="button" class="btn btn-sm" onclick="copyText(sessionTicketCode, 'Kode tiket')">Salin Kode</button>
+            <button type="button" class="btn btn-sm" onclick="copyText(sessionSummaryText, 'Ringkasan')">Salin Ringkasan</button>
           </div>
         </div>
       ` : "";
 
       if (currentTab === "layanan") {
         document.getElementById("content").innerHTML = `
+          <div class="flow-grid">
+            <div class="flow-step">
+              <div class="flow-num">LANGKAH 1</div>
+              <div class="flow-title">Isi Formulir</div>
+              <div class="flow-desc">Lengkapi data pemohon/pelapor sesuai KTP dan lokasi.</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">LANGKAH 2</div>
+              <div class="flow-title">Simpan Kode Tiket</div>
+              <div class="flow-desc">Catat kode SRT atau ADU lalu kirim konfirmasi ke WA Admin.</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">LANGKAH 3</div>
+              <div class="flow-title">Pantau Status</div>
+              <div class="flow-desc">Cek perkembangan proses surat atau aduan di tab Pantau.</div>
+            </div>
+            <div class="flow-step">
+              <div class="flow-num">LANGKAH 4</div>
+              <div class="flow-title">Ambil / Tindak Lanjut</div>
+              <div class="flow-desc">Ambil surat selesai di kantor desa dengan berkas syarat.</div>
+            </div>
+          </div>
+
           <div class="grid-3">
             <div class="stat-card">
               <div class="stat-label">Layanan Surat</div>
@@ -695,11 +841,12 @@
               <form onsubmit="submitLetter(event)">
                 <div class="form-group">
                   <label for="lName">Nama Pemohon</label>
-                  <input id="lName" required />
+                  <input id="lName" placeholder="Sesuai KTP" required />
                 </div>
                 <div class="form-group">
                   <label for="lNik">NIK (16 Digit)</label>
-                  <input id="lNik" required />
+                  <input id="lNik" inputmode="numeric" maxlength="16" placeholder="Contoh: 3404011205880001" required />
+                  <div class="field-hint">Masukkan 16 digit angka NIK tanpa spasi.</div>
                 </div>
                 <div class="form-group">
                   <label for="lType">Jenis Surat</label>
@@ -712,7 +859,7 @@
                 </div>
                 <div class="form-group">
                   <label for="lPurpose">Keperluan</label>
-                  <textarea id="lPurpose" required></textarea>
+                  <textarea id="lPurpose" placeholder="Jelaskan tujuan pembuatan surat secara singkat..." required></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Kirim &amp; Siapkan WA Admin</button>
               </form>
@@ -727,11 +874,11 @@
               <form onsubmit="submitComplaint(event)">
                 <div class="form-group">
                   <label for="cName">Nama Pelapor</label>
-                  <input id="cName" required />
+                  <input id="cName" placeholder="Nama lengkap warga" required />
                 </div>
                 <div class="form-group">
                   <label for="cLoc">Lokasi / RT-RW</label>
-                  <input id="cLoc" required />
+                  <input id="cLoc" placeholder="Contoh: RT 02 / RW 01 atau Jl. Melati" required />
                 </div>
                 <div class="form-group">
                   <label for="cCat">Kategori</label>
@@ -744,7 +891,7 @@
                 </div>
                 <div class="form-group">
                   <label for="cDetail">Uraian Pengaduan</label>
-                  <textarea id="cDetail" required></textarea>
+                  <textarea id="cDetail" placeholder="Tuliskan kondisi di lapangan dan waktu kejadian..." required></textarea>
                 </div>
                 <button type="submit" class="btn btn-primary">Kirim &amp; Siapkan WA Admin</button>
               </form>
@@ -756,29 +903,44 @@
       }
 
       if (currentTab === "pantau") {
-        const filteredLetters = db.letters.filter(l =>
-          !searchQuery ||
-          l.id.toLowerCase().includes(searchQuery) ||
-          l.applicant.toLowerCase().includes(searchQuery) ||
-          l.type.toLowerCase().includes(searchQuery) ||
-          l.number.toLowerCase().includes(searchQuery)
-        );
-        const filteredComplaints = db.complaints.filter(c =>
-          !searchQuery ||
-          c.id.toLowerCase().includes(searchQuery) ||
-          c.reporter.toLowerCase().includes(searchQuery) ||
-          c.category.toLowerCase().includes(searchQuery) ||
-          c.location.toLowerCase().includes(searchQuery) ||
-          c.detail.toLowerCase().includes(searchQuery)
-        );
+        const filteredLetters = db.letters.filter(l => {
+          const matchQ = !searchQuery ||
+            l.id.toLowerCase().includes(searchQuery) ||
+            l.applicant.toLowerCase().includes(searchQuery) ||
+            String(l.nik || "").toLowerCase().includes(searchQuery) ||
+            l.type.toLowerCase().includes(searchQuery) ||
+            l.number.toLowerCase().includes(searchQuery);
+          const matchS = statusFilter === "SEMUA" ||
+            (statusFilter === "SELESAI" && l.status === "Selesai") ||
+            (statusFilter === "AKTIF" && l.status !== "Selesai");
+          return matchQ && matchS;
+        });
+
+        const filteredComplaints = db.complaints.filter(c => {
+          const matchQ = !searchQuery ||
+            c.id.toLowerCase().includes(searchQuery) ||
+            c.reporter.toLowerCase().includes(searchQuery) ||
+            c.category.toLowerCase().includes(searchQuery) ||
+            c.location.toLowerCase().includes(searchQuery) ||
+            c.detail.toLowerCase().includes(searchQuery);
+          const matchS = statusFilter === "SEMUA" ||
+            (statusFilter === "SELESAI" && c.status === "Selesai") ||
+            (statusFilter === "AKTIF" && c.status !== "Selesai");
+          return matchQ && matchS;
+        });
 
         document.getElementById("content").innerHTML = `
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-              <label for="searchBox" style="margin:0;">Cari Kode Tiket, Nama, Jenis Surat, atau Lokasi</label>
+              <label for="searchBox" style="margin:0;">Cari Kode Tiket, Nama, NIK, Jenis Surat, atau Lokasi</label>
               <button class="btn btn-sm" onclick="syncFromCloud()">Muat Data Terbaru</button>
             </div>
-            <input id="searchBox" value="${escapeHtml(searchQuery)}" oninput="updateSearch(this.value)" placeholder="Contoh: SRT-2026-01 atau Rina..." />
+            <input id="searchBox" value="${escapeHtml(searchQuery)}" oninput="updateSearch(this.value)" placeholder="Contoh: SRT-2026-01, ADU-01, atau nama warga..." />
+            <div class="filter-row">
+              <button type="button" class="filter-chip ${statusFilter === "SEMUA" ? "active" : ""}" onclick="setFilter('SEMUA')">Semua Status</button>
+              <button type="button" class="filter-chip ${statusFilter === "AKTIF" ? "active" : ""}" onclick="setFilter('AKTIF')">Sedang Diproses / Baru</button>
+              <button type="button" class="filter-chip ${statusFilter === "SELESAI" ? "active" : ""}" onclick="setFilter('SELESAI')">Selesai</button>
+            </div>
           </div>
 
           <div class="grid-2">
@@ -789,10 +951,11 @@
                   <div>
                     <div class="item-title">${escapeHtml(l.applicant)} <span class="item-meta">(${escapeHtml(l.id)})</span></div>
                     <div class="item-meta">${escapeHtml(l.type)} • ${escapeHtml(l.number)} • ${escapeHtml(l.date)}</div>
+                    ${l.purpose ? `<div class="item-detail">Keperluan: ${escapeHtml(l.purpose)}</div>` : ""}
                   </div>
                   <span class="badge ${l.status === "Selesai" ? "badge-ok" : "badge-warn"}">${escapeHtml(l.status)}</span>
                 </div>
-              `).join("") : `<p class="item-meta">Tidak ada data surat yang cocok.</p>`}
+              `).join("") : `<p class="item-meta">Tidak ada data surat yang cocok dengan pencarian atau filter.</p>`}
             </div>
 
             <div class="card">
@@ -802,11 +965,11 @@
                   <div>
                     <div class="item-title">${escapeHtml(c.category)} <span class="item-meta">(${escapeHtml(c.id)})</span></div>
                     <div class="item-meta">${escapeHtml(c.reporter)} • ${escapeHtml(c.location)} • ${escapeHtml(c.date)}</div>
-                    <div class="item-meta" style="margin-top:4px;">${escapeHtml(c.detail)}</div>
+                    <div class="item-detail">${escapeHtml(c.detail)}</div>
                   </div>
                   <span class="badge ${c.status === "Selesai" ? "badge-ok" : c.status === "Ditindaklanjuti" ? "badge-info" : "badge-warn"}">${escapeHtml(c.status)}</span>
                 </div>
-              `).join("") : `<p class="item-meta">Tidak ada data pengaduan yang cocok.</p>`}
+              `).join("") : `<p class="item-meta">Tidak ada data pengaduan yang cocok dengan pencarian atau filter.</p>`}
             </div>
           </div>
         `;
@@ -853,6 +1016,9 @@
             <p><strong>Alamat Kantor Desa:</strong> ${escapeHtml(db.profile.address)}</p>
             <p><strong>Kontak Resmi:</strong> ${escapeHtml(db.profile.contact)}</p>
             <p><strong>Jam Pelayanan:</strong> Senin–Jumat, pukul 08.00–15.00 WIB</p>
+            <div class="guide-box" style="margin-top:12px;margin-bottom:0;">
+              Untuk keperluan mendesak atau konfirmasi berkas surat yang berstatus <strong>Selesai</strong>, hubungi kontak resmi desa atau gunakan tombol WhatsApp Admin setelah mengirim permohonan.
+            </div>
           </div>
           <div class="card">
             <h3 class="section-title">Persyaratan Umum Layanan Surat</h3>
