@@ -6,34 +6,33 @@
   <title>Portal Layanan Warga Desa — Sistem Informasi Desa</title>
   <style>
     :root {
-      --bg: #edf4ef;
-      --bg-grad: radial-gradient(circle at top right, #d7ede0 0%, #edf4ef 48%, #e6efe9 100%);
+      --bg: #eef5f0;
+      --bg-grad: radial-gradient(circle at 85% 5%, #cdebd9 0%, #eaf4ee 45%, #e3eef7 100%);
       --surface: #ffffff;
-      --surface-soft: #f5f9f6;
-      --text: #13241c;
-      --muted: #53695f;
-      --primary: #146c43;
-      --primary-dark: #0b462b;
-      --primary-mid: #1b8252;
-      --primary-soft: #e3f3eb;
-      --accent: #0f5ec4;
-      --accent-soft: #e7f0fe;
-      --amber: #b45309;
-      --amber-soft: #fef3c7;
+      --surface-soft: #f5faf7;
+      --text: #12261d;
+      --muted: #51685e;
+      --primary: #157347;
+      --primary-dark: #0c4b2e;
+      --primary-mid: #1fa063;
+      --primary-soft: #dff4ea;
+      --accent: #0d6efd;
+      --accent-soft: #e7f1ff;
+      --gold: #c97a08;
+      --gold-soft: #fff4dc;
       --wa: #16804d;
-      --wa-soft: #e5f6ed;
-      --border: #d5e4dc;
-      --warn-bg: #fff5df;
-      --warn-text: #8c5200;
-      --ok-bg: #e1f4ea;
-      --ok-text: #10603a;
-      --shadow: 0 12px 28px rgba(15, 42, 29, 0.06);
-      --shadow-sm: 0 4px 12px rgba(15, 42, 29, 0.04);
+      --wa-soft: #e4f6ed;
+      --border: #d3e5db;
+      --warn-bg: #fff3cd;
+      --warn-text: #855300;
+      --ok-bg: #d8f3e5;
+      --ok-text: #0f5c37;
+      --shadow: 0 12px 28px rgba(13, 44, 30, 0.07);
+      --shadow-sm: 0 4px 12px rgba(13, 44, 30, 0.04);
       --radius: 18px;
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -48,29 +47,41 @@
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 18px 14px 74px;
+      padding: 18px 14px 76px;
     }
 
     .hero-card {
-      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-mid) 100%);
+      background: linear-gradient(125deg, var(--primary-dark) 0%, var(--primary) 52%, var(--primary-mid) 100%);
       color: #fff;
       border-radius: 24px;
       padding: 22px 20px;
-      box-shadow: 0 16px 34px rgba(11, 70, 43, 0.18);
+      box-shadow: 0 16px 34px rgba(12, 75, 46, 0.22);
       margin-bottom: 16px;
       position: relative;
       overflow: hidden;
     }
 
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      left: -80px;
+      bottom: -95px;
+      border-radius: 50%;
+      background: rgba(255, 214, 102, 0.14);
+      pointer-events: none;
+    }
+
     .hero-card::after {
       content: "";
       position: absolute;
-      width: 250px;
-      height: 250px;
-      right: -70px;
-      top: -85px;
+      width: 260px;
+      height: 260px;
+      right: -75px;
+      top: -90px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.1);
       pointer-events: none;
     }
 
@@ -88,9 +99,9 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #fff;
+      background: rgba(255, 214, 102, 0.22);
+      border: 1px solid rgba(255, 224, 130, 0.45);
+      color: #fff8dc;
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.75rem;
@@ -102,7 +113,7 @@
       font-size: 0.76rem;
       font-weight: 600;
       background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       padding: 5px 12px;
       border-radius: 999px;
     }
@@ -120,13 +131,13 @@
       width: 66px;
       height: 76px;
       flex-shrink: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: #ffffff;
       border-radius: 16px;
       padding: 6px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
     }
 
     .emblem-box img {
@@ -138,7 +149,7 @@
 
     .hero-title {
       margin: 0 0 4px;
-      font-size: 1.48rem;
+      font-size: 1.5rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.2;
@@ -147,7 +158,7 @@
     .hero-sub {
       margin: 0;
       font-size: 0.9rem;
-      color: rgba(255, 255, 255, 0.93);
+      color: rgba(255, 255, 255, 0.94);
     }
 
     .quick-actions {
@@ -160,16 +171,16 @@
     }
 
     .btn-hero-solid {
-      background: #ffffff;
-      color: var(--primary-dark);
-      border-color: #ffffff;
-      font-weight: 700;
+      background: #ffd452;
+      color: #16291f;
+      border-color: #ffd452;
+      font-weight: 800;
     }
 
     .btn-hero-ghost {
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.3);
+      border-color: rgba(255, 255, 255, 0.32);
     }
 
     .hero-meta {
@@ -178,7 +189,7 @@
       gap: 8px;
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
       font-size: 0.84rem;
       position: relative;
       z-index: 1;
@@ -206,7 +217,7 @@
 
     .tab-btn {
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--text);
       padding: 9px 15px;
       border-radius: 999px;
@@ -223,10 +234,10 @@
     }
 
     .tab-btn.active {
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
       border-color: var(--primary);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(20, 108, 67, 0.24);
+      box-shadow: 0 6px 16px rgba(21, 115, 71, 0.26);
     }
 
     .grid-3 {
@@ -274,22 +285,14 @@
       background: var(--primary-soft);
       color: var(--primary-dark);
       font-weight: 800;
-      font-size: 0.73rem;
+      font-size: 0.72rem;
       padding: 2px 9px;
       border-radius: 999px;
       margin-bottom: 6px;
     }
 
-    .flow-title {
-      font-weight: 700;
-      font-size: 0.9rem;
-      margin-bottom: 2px;
-    }
-
-    .flow-desc {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
+    .flow-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 2px; }
+    .flow-desc { font-size: 0.8rem; color: var(--muted); }
 
     .stat-card {
       background: var(--surface);
@@ -301,7 +304,7 @@
     }
 
     .stat-card.accent-top { border-top-color: var(--accent); }
-    .stat-card.amber-top { border-top-color: var(--amber); }
+    .stat-card.gold-top { border-top-color: var(--gold); }
 
     .stat-label {
       font-size: 0.74rem;
@@ -318,10 +321,10 @@
       color: var(--primary-dark);
     }
 
-    .stat-sub {
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
+    .stat-card.accent-top .stat-value { color: #0a53be; }
+    .stat-card.gold-top .stat-value { color: #9a5b00; }
+
+    .stat-sub { font-size: 0.84rem; color: var(--muted); }
 
     .section-title {
       margin: 0 0 12px;
@@ -340,11 +343,7 @@
       color: var(--text);
     }
 
-    .field-hint {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
+    .field-hint { font-size: 0.76rem; color: var(--muted); margin-top: 4px; }
 
     input, select, textarea {
       width: 100%;
@@ -390,7 +389,13 @@
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
       border-color: var(--primary);
       color: #fff;
-      box-shadow: 0 6px 14px rgba(20, 108, 67, 0.2);
+      box-shadow: 0 6px 14px rgba(21, 115, 71, 0.22);
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
     }
 
     .btn-wa {
@@ -399,11 +404,7 @@
       color: #fff;
     }
 
-    .btn-sm {
-      padding: 6px 11px;
-      font-size: 0.8rem;
-      border-radius: 9px;
-    }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 9px; }
 
     .list-item {
       border: 1px solid var(--border);
@@ -446,9 +447,9 @@
     .badge-info { background: var(--accent-soft); color: var(--accent); }
 
     .wa-box {
-      background: var(--wa-soft);
-      border: 1px solid #9ad6b5;
-      border-radius: 12px;
+      background: linear-gradient(135deg, var(--wa-soft) 0%, #f1fbf6 100%);
+      border: 1px solid #96d4b2;
+      border-radius: 14px;
       padding: 12px 13px;
       margin-top: 12px;
       font-size: 0.85rem;
@@ -471,15 +472,15 @@
       border: 1px solid #9fd4b6;
       color: var(--primary-dark);
       font-weight: 800;
-      font-size: 0.8rem;
-      padding: 2px 8px;
+      font-size: 0.82rem;
+      padding: 2px 9px;
       border-radius: 8px;
       margin: 4px 0;
     }
 
     .guide-box {
       background: var(--primary-soft);
-      border: 1px solid #c7e5d5;
+      border: 1px solid #c4e5d4;
       border-radius: 12px;
       padding: 10px 13px;
       margin-bottom: 13px;
@@ -489,7 +490,7 @@
 
     .info-box {
       background: var(--accent-soft);
-      border: 1px solid #c7dafc;
+      border: 1px solid #c5dafc;
       border-radius: 12px;
       padding: 11px 13px;
       margin-top: 10px;
@@ -505,16 +506,17 @@
     }
 
     .service-chip {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
+      background: var(--gold-soft);
+      border: 1px solid #f7df9c;
       border-radius: 12px;
       padding: 9px 11px;
       font-size: 0.8rem;
+      color: #5c3b00;
     }
 
     .service-chip strong {
       display: block;
-      color: var(--primary-dark);
+      color: #8a5200;
       font-size: 0.82rem;
     }
 
@@ -552,8 +554,8 @@
 
     .progress-track {
       width: 100%;
-      height: 9px;
-      background: #dce9e2;
+      height: 10px;
+      background: #dceae3;
       border-radius: 999px;
       overflow: hidden;
       margin-top: 9px;
@@ -561,7 +563,7 @@
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-mid) 100%);
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
       border-radius: 999px;
     }
 
@@ -582,7 +584,7 @@
 
     .footer-links a {
       color: var(--primary-dark);
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
     }
 
@@ -591,8 +593,8 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0b462b;
-      border: 1px solid #48b87d;
+      background: #0c4b2e;
+      border: 1px solid #48c787;
       color: #fff;
       padding: 11px 18px;
       border-radius: 999px;
@@ -618,7 +620,7 @@
           <img
             src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMjAgMTQwJz48cmVjdCB3aWR0aD0nMTIwJyBoZWlnaHQ9JzE0MCcgZmlsbD0nI2Y1ZjlZjYnLz48Y2lyY2xlIGN4PSc2MCcgY3k9JzU4JyByPSczOCcgZmlsbD0nI2Q5MmIyYicgc3Ryb2tlPScjMTExJyBzdHJva2Utd2lkdGg9JzMnLz48cmVjdCB4PSc1NCcgY3k9JzI4JyB3aWR0aD0nMTInIGhlaWdodD0nNTMnIGZpbGw9JyNmZmYnIHN0cm9rZT0nIzExMScgc3Ryb2tlLXdpZHRoPScyJy8+PHJlY3QgeD0nMzgnIHk9JzEwNCcgY3k9JzQ0JyBoZWlnaHQ9JzIyJyBmaWxsPSvol2UyYjQzNCcgc3Ryb2tlPScjMTExJyBzdHJva2Utd2lkdGg9JzInLz48dGV4dCB4PSc2MCcgdz0nMTI2JyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC1zaXplPScxMScgZm9udC13ZWlnaHQ9JzgwMCcgZmlsbD0nIzExMSc+WU9HWUFLQVJUQTwvdGV4dD48L3N2Zz4="
             alt="Lambang Daerah Istimewa Yogyakarta"
-            onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'font-weight:800;font-size:0.7rem;color:#146c43;text-align:center;line-height:1.1;\'>PROV.<br/>DIY</span>';"
+            onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'font-weight:800;font-size:0.7rem;color:#157347;text-align:center;line-height:1.1;\'>PROV.<br/>DIY</span>';"
           />
         </div>
         <div>
@@ -699,18 +701,26 @@
 
     function cloneDefault() { return JSON.parse(JSON.stringify(DEFAULT_DATA)); }
 
+    function normalizeDb(rawObj) {
+      const fallback = cloneDefault();
+      const parsed = rawObj || {};
+      return {
+        ...fallback,
+        ...parsed,
+        profile: { ...fallback.profile, ...(parsed.profile || {}) },
+        announcements: Array.isArray(parsed.announcements) && parsed.announcements.length ? parsed.announcements : fallback.announcements,
+        residents: Array.isArray(parsed.residents) ? parsed.residents : fallback.residents,
+        letters: Array.isArray(parsed.letters) ? parsed.letters : fallback.letters,
+        complaints: Array.isArray(parsed.complaints) ? parsed.complaints : fallback.complaints,
+        apbdes: Array.isArray(parsed.apbdes) ? parsed.apbdes : fallback.apbdes
+      };
+    }
+
     function loadLocalData() {
       try {
-        const fallback = cloneDefault();
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return fallback;
-        const parsed = JSON.parse(raw);
-        return {
-          ...fallback,
-          ...parsed,
-          profile: { ...fallback.profile, ...(parsed.profile || {}) },
-          announcements: Array.isArray(parsed.announcements) && parsed.announcements.length ? parsed.announcements : fallback.announcements
-        };
+        if (!raw) return cloneDefault();
+        return normalizeDb(JSON.parse(raw));
       } catch (e) {
         return cloneDefault();
       }
@@ -724,10 +734,28 @@
     let sessionWaLabel = "";
     let sessionTicketCode = "";
     let sessionSummaryText = "";
+    let sessionReceiptData = null;
 
     function setSyncBadge(text) {
       const el = document.getElementById("syncStatus");
       if (el) el.textContent = text;
+    }
+
+    async function fetchRemoteSnapshot() {
+      if (!API_URL || !API_URL.startsWith("http")) return null;
+      const res = await fetch(API_URL + "?t=" + Date.now());
+      const remote = await res.json();
+      if (remote && !remote.empty && remote.profile) {
+        return normalizeDb(remote);
+      }
+      return null;
+    }
+
+    function mergeById(remoteList, localList) {
+      const map = new Map();
+      (remoteList || []).forEach(item => { if (item && item.id) map.set(item.id, item); });
+      (localList || []).forEach(item => { if (item && item.id && !map.has(item.id)) map.set(item.id, item); });
+      return Array.from(map.values());
     }
 
     async function syncFromCloud() {
@@ -737,16 +765,9 @@
       }
       try {
         setSyncBadge("Menyinkronkan...");
-        const res = await fetch(API_URL + "?t=" + Date.now());
-        const remote = await res.json();
-        if (remote && !remote.empty && remote.profile) {
-          const fallback = cloneDefault();
-          db = {
-            ...fallback,
-            ...remote,
-            profile: { ...fallback.profile, ...(remote.profile || {}) },
-            announcements: Array.isArray(remote.announcements) && remote.announcements.length ? remote.announcements : fallback.announcements
-          };
+        const remoteDb = await fetchRemoteSnapshot();
+        if (remoteDb) {
+          db = remoteDb;
           localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
           render();
         }
@@ -756,15 +777,25 @@
       }
     }
 
-    async function saveData() {
+    async function saveDataWithMerge() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
       if (!API_URL || !API_URL.startsWith("http")) return;
       try {
         setSyncBadge("Menyimpan ke server...");
+        const remoteDb = await fetchRemoteSnapshot();
+        const payload = remoteDb ? {
+          ...remoteDb,
+          letters: mergeById(remoteDb.letters, db.letters),
+          complaints: mergeById(remoteDb.complaints, db.complaints)
+        } : db;
+
+        db = payload;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+
         await fetch(API_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(db)
+          body: JSON.stringify(payload)
         });
         setSyncBadge("Tersinkron Online");
       } catch (e) {
@@ -806,6 +837,41 @@
       } catch (e) {
         showToast(`Kode: ${text}`);
       }
+    }
+
+    function printTicketReceipt() {
+      if (!sessionReceiptData) return;
+      const r = sessionReceiptData;
+      const w = window.open("", "_blank", "width=680,height=600");
+      w.document.write(`
+        <html><head><title>Bukti Tiket ${escapeHtml(r.code)}</title>
+        <style>
+          body{font-family:Arial,sans-serif;padding:28px;color:#12261d;line-height:1.55}
+          .box{border:2px solid #157347;border-radius:14px;padding:20px;max-width:520px;margin:0 auto}
+          .head{border-bottom:1px solid #d3e5db;padding-bottom:12px;margin-bottom:14px}
+          .code{font-size:20px;font-weight:800;color:#0c4b2e;background:#dff4ea;display:inline-block;padding:4px 12px;border-radius:8px;margin:6px 0}
+          .row{margin:6px 0;font-size:14px}
+          .foot{margin-top:16px;padding-top:12px;border-top:1px dashed #b9d4c6;font-size:12px;color:#51685e}
+        </style></head>
+        <body>
+          <div class="box">
+            <div class="head">
+              <strong>${escapeHtml(db.profile.name)}</strong><br/>
+              <span style="font-size:12px;color:#51685e">${escapeHtml(db.profile.district)} • ${escapeHtml(db.profile.address)}</span>
+            </div>
+            <div>Bukti Pencatatan Layanan Warga</div>
+            <div class="code">${escapeHtml(r.code)}</div>
+            <div class="row"><strong>Jenis Layanan:</strong> ${escapeHtml(r.kind)}</div>
+            <div class="row"><strong>Nama:</strong> ${escapeHtml(r.name)}</div>
+            <div class="row"><strong>Rincian:</strong> ${escapeHtml(r.summary)}</div>
+            <div class="row"><strong>Status Awal:</strong> ${escapeHtml(r.status)}</div>
+            <div class="row"><strong>Tanggal:</strong> ${escapeHtml(r.date)}</div>
+            <div class="foot">Simpan kode tiket ini untuk memantau status pada menu Pantau Surat &amp; Aduan. Jam layanan: ${escapeHtml(db.profile.hours)}.</div>
+          </div>
+          <script>window.print();<\/script>
+        </body></html>
+      `);
+      w.document.close();
     }
 
     function buildWaUrl(text) {
@@ -880,10 +946,18 @@
       sessionSummaryText = msg;
       sessionWaLink = buildWaUrl(msg);
       sessionWaLabel = `Pengajuan surat ${code} (${applicant}) siap dikirim ke WhatsApp Admin`;
+      sessionReceiptData = {
+        code,
+        kind: "Permohonan Surat — " + type,
+        name: applicant,
+        summary: purpose,
+        status: "Diajukan Warga",
+        date
+      };
       e.target.reset();
       render();
       showToast(`Berhasil dikirim! Pengajuan surat (${code}) tercatat.`);
-      await saveData();
+      await saveDataWithMerge();
     }
 
     async function submitComplaint(e) {
@@ -917,10 +991,18 @@
       sessionSummaryText = msg;
       sessionWaLink = buildWaUrl(msg);
       sessionWaLabel = `Pengaduan ${code} (${category}) siap dikirim ke WhatsApp Admin`;
+      sessionReceiptData = {
+        code,
+        kind: "Pengaduan Warga — " + category,
+        name: reporter,
+        summary: `${location}: ${detail}`,
+        status: "Baru",
+        date
+      };
       e.target.reset();
       render();
       showToast(`Berhasil dikirim! Pengaduan warga (${code}) tercatat.`);
-      await saveData();
+      await saveDataWithMerge();
     }
 
     function render() {
@@ -944,6 +1026,7 @@
           <span class="item-meta">${escapeHtml(sessionWaLabel)}</span>
           <div style="margin-top: 8px; display:flex; flex-wrap:wrap; gap:6px;">
             <a class="btn btn-sm btn-wa" href="${escapeHtml(sessionWaLink)}" target="_blank" rel="noopener">Buka WhatsApp Admin</a>
+            <button type="button" class="btn btn-sm btn-accent" onclick="printTicketReceipt()">Cetak Bukti</button>
             <button type="button" class="btn btn-sm" onclick="copyText(sessionTicketCode, 'Kode tiket')">Salin Kode</button>
             <button type="button" class="btn btn-sm" onclick="copyText(sessionSummaryText, 'Ringkasan')">Salin Ringkasan</button>
             <button type="button" class="btn btn-sm" onclick="jumpToPantauWithQuery(sessionTicketCode)">Cek Status Tiket</button>
@@ -962,7 +1045,7 @@
             <div class="flow-step">
               <div class="flow-num">LANGKAH 2</div>
               <div class="flow-title">Simpan Kode Tiket</div>
-              <div class="flow-desc">Catat kode SRT atau ADU lalu kirim konfirmasi ke WA Admin.</div>
+              <div class="flow-desc">Catat/cetak kode SRT atau ADU lalu konfirmasi ke WA Admin.</div>
             </div>
             <div class="flow-step">
               <div class="flow-num">LANGKAH 3</div>
@@ -982,7 +1065,7 @@
               <div class="stat-value">${db.letters.length}</div>
               <div class="stat-sub">Permohonan tercatat</div>
             </div>
-            <div class="stat-card amber-top">
+            <div class="stat-card gold-top">
               <div class="stat-label">Pengaduan Warga</div>
               <div class="stat-value">${db.complaints.length}</div>
               <div class="stat-sub">${openComp} perlu tindak lanjut</div>
