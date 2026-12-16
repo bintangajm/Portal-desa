@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Layanan Warga Desa</title>
+  <title>Portal Layanan Warga Desa — Sistem Informasi Desa</title>
   <style>
     :root {
       --bg: #edf4ef;
@@ -44,7 +44,7 @@
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 18px 14px 70px;
+      padding: 18px 14px 72px;
     }
 
     .hero-card {
@@ -392,6 +392,14 @@
     .item-title { font-weight: 700; margin-bottom: 2px; }
     .item-meta { font-size: 0.84rem; color: var(--muted); }
     .item-detail { font-size: 0.84rem; color: var(--text); margin-top: 5px; }
+    .item-note {
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      border-radius: 8px;
+      padding: 6px 9px;
+      margin-top: 6px;
+    }
 
     .badge {
       display: inline-block;
@@ -505,6 +513,13 @@
       border-radius: 999px;
     }
 
+    .footer-note {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+
     .toast {
       position: fixed;
       bottom: 18px;
@@ -529,7 +544,7 @@
   <div class="container">
     <div class="hero-card">
       <div class="hero-top">
-        <span class="hero-pill">PROVINSI DIY • PORTAL WARGA</span>
+        <span class="hero-pill" id="heroRegionPill">PROVINSI DIY • PORTAL WARGA</span>
         <span class="sync-pill" id="syncStatus">Memuat data...</span>
       </div>
       <div class="hero-main">
@@ -546,7 +561,7 @@
         </div>
       </div>
       <div class="hero-meta">
-        <div><strong>Jam Layanan:</strong> Senin–Jumat, 08.00–15.00 WIB</div>
+        <div><strong>Jam Layanan:</strong> <span id="heroHours">Senin–Jumat, 08.00–15.00 WIB</span></div>
         <div><strong>Kontak Desa:</strong> <span id="heroContact">0812-3456-7890</span></div>
         <div><strong>Lokasi:</strong> <span id="heroAddress">Jl. Raya Sukamakmur No. 12</span></div>
       </div>
@@ -560,6 +575,10 @@
     </div>
 
     <div id="content"></div>
+
+    <div class="footer-note" id="footerNote">
+      Sistem Informasi Layanan Desa • Terhubung dengan Google Sheets &amp; WhatsApp Layanan
+    </div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -573,28 +592,29 @@
       lastWaLabel: "",
       profile: {
         name: "Desa Sukamakmur",
-        district: "Kecamatan Ciomas, Kabupaten Bogor",
-        address: "Jl. Raya Sukamakmur No. 12, Ciomas, Kab. Bogor",
+        district: "Daerah Istimewa Yogyakarta",
+        address: "Jl. Balai Desa No. 12, Yogyakarta",
         contact: "0812-3456-7890",
+        hours: "Senin–Jumat, 08.00–15.00 WIB",
         waAdmin: "6281234567890"
       },
       announcements: [
         { title: "Pelayanan Administrasi & Pengambilan Surat", date: "Senin–Jumat", desc: "Pengajuan surat mandiri dapat dilakukan setiap hari; pengambilan berkas fisik dilayani pukul 08.00–15.00 WIB dengan membawa syarat asli/fotokopi." },
-        { title: "Saluran Pengaduan Lingkungan & Jalan", date: "Aktif", desc: "Sertakan detail lokasi RT/RW atau nama jalan serta kondisi terbaru agar tim perangkat desa dapat menindaklanjuti lebih cepat." }
+        { title: "Saluran Pengaduan Lingkungan & Infrastruktur", date: "Aktif", desc: "Sertakan detail lokasi RT/RW atau nama jalan serta kondisi terbaru agar perangkat desa dapat mencatat dan menindaklanjuti lebih cepat." }
       ],
       residents: [
-        { id: "W01", nik: "3201011205880001", name: "Ahmad Fauzi", rtRw: "RT 01 / RW 02", address: "Kp. Sukamakmur", job: "Wiraswasta" },
-        { id: "W02", nik: "3201015408920002", name: "Rina Marlina", rtRw: "RT 03 / RW 01", address: "Kp. Ciomas Hilir", job: "Guru" },
-        { id: "W03", nik: "3201010903850003", name: "Budi Santoso", rtRw: "RT 02 / RW 04", address: "Kp. Pasir Jaya", job: "Pedagang" },
-        { id: "W04", nik: "3201016111950004", name: "Siti Aminah", rtRw: "RT 04 / RW 03", address: "Kp. Sukamakmur", job: "Ibu Rumah Tangga" }
+        { id: "W01", nik: "3404011205880001", name: "Ahmad Fauzi", rtRw: "RT 01 / RW 02", address: "Dusun Sukamakmur", job: "Wiraswasta" },
+        { id: "W02", nik: "3404015408920002", name: "Rina Marlina", rtRw: "RT 03 / RW 01", address: "Dusun Karanganyar", job: "Guru" },
+        { id: "W03", nik: "3404010903850003", name: "Budi Santoso", rtRw: "RT 02 / RW 04", address: "Dusun Sumberharjo", job: "Pedagang" },
+        { id: "W04", nik: "3404016111950004", name: "Siti Aminah", rtRw: "RT 04 / RW 03", address: "Dusun Sukamakmur", job: "Ibu Rumah Tangga" }
       ],
       letters: [
-        { id: "SRT-2026-01", applicant: "Rina Marlina", nik: "3201015408920002", type: "Surat Keterangan Domisili", number: "474/015/DS-SM/2026", purpose: "Keperluan administrasi sekolah anak", status: "Diproses", date: "2026-12-10" },
-        { id: "SRT-2026-02", applicant: "Budi Santoso", nik: "3201010903850003", type: "Surat Keterangan Usaha (SKU)", number: "470/014/DS-SM/2026", purpose: "Pengajuan modal usaha mikro", status: "Selesai", date: "2026-12-08" }
+        { id: "SRT-2026-01", applicant: "Rina Marlina", nik: "3404015408920002", type: "Surat Keterangan Domisili", number: "474/015/DS-SM/2026", purpose: "Keperluan administrasi sekolah anak", note: "Sedang diverifikasi berkas pengantar RT/RW.", status: "Diproses", date: "2026-12-10" },
+        { id: "SRT-2026-02", applicant: "Budi Santoso", nik: "3404010903850003", type: "Surat Keterangan Usaha (SKU)", number: "470/014/DS-SM/2026", purpose: "Pengajuan modal usaha mikro", note: "Surat siap diambil di kantor desa pada jam kerja.", status: "Selesai", date: "2026-12-08" }
       ],
       complaints: [
-        { id: "ADU-01", reporter: "Mulyadi", location: "RT 02 / RW 01", category: "Kebersihan & Lingkungan", detail: "Penumpukan sampah di saluran air dekat gang utama.", status: "Baru", date: "2026-12-14" },
-        { id: "ADU-02", reporter: "Hendra Wijaya", location: "Dusun Kenanga", category: "Infrastruktur & Jalan", detail: "Lampu penerangan jalan padam pada malam hari.", status: "Ditindaklanjuti", date: "2026-12-12" }
+        { id: "ADU-01", reporter: "Mulyadi", location: "RT 02 / RW 01", category: "Kebersihan & Lingkungan", detail: "Penumpukan sampah di saluran air dekat gang utama.", note: "", status: "Baru", date: "2026-12-14" },
+        { id: "ADU-02", reporter: "Hendra Wijaya", location: "Dusun Kenanga", category: "Infrastruktur & Jalan", detail: "Lampu penerangan jalan padam pada malam hari.", note: "Sudah diteruskan ke petugas lapangan.", status: "Ditindaklanjuti", date: "2026-12-12" }
       ],
       apbdes: [
         { id: "APB-1", sector: "Pembangunan Desa", item: "Pavingisasi & Drainase Lingkungan", budget: 800000000, realized: 720000000 },
@@ -748,6 +768,10 @@
       const nikRaw = document.getElementById("lNik").value.replace(/\D/g, "");
       const type = document.getElementById("lType").value;
       const purpose = document.getElementById("lPurpose").value.trim();
+      if (!applicant || !purpose) {
+        showToast("Lengkapi nama pemohon dan keperluan");
+        return;
+      }
       if (nikRaw.length !== 16) {
         showToast("NIK harus 16 digit angka");
         return;
@@ -764,6 +788,7 @@
         type,
         number: `475/0${idx}/DS-SM/2026`,
         purpose,
+        note: "",
         status: "Diajukan Warga",
         date
       });
@@ -785,6 +810,11 @@
       const location = document.getElementById("cLoc").value.trim();
       const category = document.getElementById("cCat").value;
       const detail = document.getElementById("cDetail").value.trim();
+      if (!reporter || !location || !detail) {
+        showToast("Lengkapi nama, lokasi, dan uraian pengaduan");
+        return;
+      }
+
       const idx = String(db.complaints.length + 1).padStart(2, "0");
       const date = new Date().toISOString().slice(0, 10);
       const code = "ADU-" + idx;
@@ -795,6 +825,7 @@
         location,
         category,
         detail,
+        note: "",
         status: "Baru",
         date
       });
@@ -811,10 +842,13 @@
     }
 
     function render() {
+      document.title = `${db.profile.name} — Portal Layanan Warga`;
       document.getElementById("villageName").textContent = db.profile.name;
       document.getElementById("villageSub").textContent = `${db.profile.district} • Pengajuan Surat, Pengaduan & Transparansi APBDes`;
+      document.getElementById("heroHours").textContent = db.profile.hours || "Senin–Jumat, 08.00–15.00 WIB";
       document.getElementById("heroContact").textContent = db.profile.contact;
       document.getElementById("heroAddress").textContent = db.profile.address;
+      document.getElementById("footerNote").textContent = `${db.profile.name} • Sistem Informasi Pelayanan Publik, Pengaduan & Transparansi Anggaran`;
 
       const totalBudget = db.apbdes.reduce((s, a) => s + Number(a.budget || 0), 0);
       const totalRealized = db.apbdes.reduce((s, a) => s + Number(a.realized || 0), 0);
@@ -1015,6 +1049,7 @@
                     <div class="item-title">${escapeHtml(l.applicant)} <span class="item-meta">(${escapeHtml(l.id)})</span></div>
                     <div class="item-meta">${escapeHtml(l.type)} • ${escapeHtml(l.number)} • ${escapeHtml(l.date)}</div>
                     ${l.purpose ? `<div class="item-detail">Keperluan: ${escapeHtml(l.purpose)}</div>` : ""}
+                    ${l.note ? `<div class="item-note">Catatan Petugas: ${escapeHtml(l.note)}</div>` : ""}
                   </div>
                   <span class="badge ${l.status === "Selesai" ? "badge-ok" : "badge-warn"}">${escapeHtml(l.status)}</span>
                 </div>
@@ -1029,6 +1064,7 @@
                     <div class="item-title">${escapeHtml(c.category)} <span class="item-meta">(${escapeHtml(c.id)})</span></div>
                     <div class="item-meta">${escapeHtml(c.reporter)} • ${escapeHtml(c.location)} • ${escapeHtml(c.date)}</div>
                     <div class="item-detail">${escapeHtml(c.detail)}</div>
+                    ${c.note ? `<div class="item-note">Tindak Lanjut: ${escapeHtml(c.note)}</div>` : ""}
                   </div>
                   <span class="badge ${c.status === "Selesai" ? "badge-ok" : c.status === "Ditindaklanjuti" ? "badge-info" : "badge-warn"}">${escapeHtml(c.status)}</span>
                 </div>
@@ -1078,7 +1114,7 @@
             <p><strong>Wilayah:</strong> ${escapeHtml(db.profile.district)}</p>
             <p><strong>Alamat Kantor Desa:</strong> ${escapeHtml(db.profile.address)}</p>
             <p><strong>Kontak Resmi:</strong> ${escapeHtml(db.profile.contact)}</p>
-            <p><strong>Jam Pelayanan:</strong> Senin–Jumat, pukul 08.00–15.00 WIB</p>
+            <p><strong>Jam Pelayanan:</strong> ${escapeHtml(db.profile.hours || "Senin–Jumat, pukul 08.00–15.00 WIB")}</p>
             <div class="guide-box" style="margin-top:12px;margin-bottom:0;">
               Untuk keperluan mendesak atau konfirmasi berkas surat yang berstatus <strong>Selesai</strong>, hubungi kontak resmi desa atau gunakan tombol WhatsApp Admin setelah mengirim permohonan.
             </div>
