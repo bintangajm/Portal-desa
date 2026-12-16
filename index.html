@@ -6,29 +6,29 @@
   <title>Portal Layanan Warga Desa — Sistem Informasi Desa</title>
   <style>
     :root {
-      --bg: #eef5f0;
-      --bg-grad: radial-gradient(circle at 85% 5%, #cdebd9 0%, #eaf4ee 45%, #e3eef7 100%);
+      --bg: #e9f4ee;
+      --bg-grad: radial-gradient(circle at 12% 8%, #c7ebd9 0%, #eef6f2 46%, #e1eefc 100%);
       --surface: #ffffff;
-      --surface-soft: #f5faf7;
-      --text: #12261d;
-      --muted: #51685e;
-      --primary: #157347;
-      --primary-dark: #0c4b2e;
-      --primary-mid: #1fa063;
-      --primary-soft: #dff4ea;
+      --surface-soft: #f6fbf8;
+      --text: #10251b;
+      --muted: #4f675c;
+      --primary: #0f6b46;
+      --primary-dark: #08462d;
+      --primary-mid: #179261;
+      --primary-soft: #dcf3e8;
       --accent: #0d6efd;
-      --accent-soft: #e7f1ff;
-      --gold: #c97a08;
-      --gold-soft: #fff4dc;
-      --wa: #16804d;
-      --wa-soft: #e4f6ed;
-      --border: #d3e5db;
-      --warn-bg: #fff3cd;
-      --warn-text: #855300;
-      --ok-bg: #d8f3e5;
-      --ok-text: #0f5c37;
-      --shadow: 0 12px 28px rgba(13, 44, 30, 0.07);
-      --shadow-sm: 0 4px 12px rgba(13, 44, 30, 0.04);
+      --accent-soft: #e6f0ff;
+      --gold: #d97706;
+      --gold-soft: #fff2d6;
+      --wa: #12804c;
+      --wa-soft: #e2f6ec;
+      --border: #cfe4d9;
+      --warn-bg: #fff1cc;
+      --warn-text: #854d00;
+      --ok-bg: #d4f2e3;
+      --ok-text: #0b5934;
+      --shadow: 0 12px 28px rgba(10, 42, 27, 0.07);
+      --shadow-sm: 0 4px 12px rgba(10, 42, 27, 0.04);
       --radius: 18px;
     }
 
@@ -51,11 +51,11 @@
     }
 
     .hero-card {
-      background: linear-gradient(125deg, var(--primary-dark) 0%, var(--primary) 52%, var(--primary-mid) 100%);
+      background: linear-gradient(125deg, var(--primary-dark) 0%, var(--primary) 54%, #0b7285 100%);
       color: #fff;
       border-radius: 24px;
       padding: 22px 20px;
-      box-shadow: 0 16px 34px rgba(12, 75, 46, 0.22);
+      box-shadow: 0 16px 34px rgba(8, 70, 45, 0.24);
       margin-bottom: 16px;
       position: relative;
       overflow: hidden;
@@ -64,24 +64,24 @@
     .hero-card::before {
       content: "";
       position: absolute;
-      width: 220px;
-      height: 220px;
+      width: 230px;
+      height: 230px;
       left: -80px;
       bottom: -95px;
       border-radius: 50%;
-      background: rgba(255, 214, 102, 0.14);
+      background: rgba(255, 209, 102, 0.18);
       pointer-events: none;
     }
 
     .hero-card::after {
       content: "";
       position: absolute;
-      width: 260px;
-      height: 260px;
+      width: 270px;
+      height: 270px;
       right: -75px;
       top: -90px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(125, 211, 252, 0.16);
       pointer-events: none;
     }
 
@@ -99,21 +99,21 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 214, 102, 0.22);
-      border: 1px solid rgba(255, 224, 130, 0.45);
-      color: #fff8dc;
+      background: rgba(255, 209, 102, 0.24);
+      border: 1px solid rgba(255, 224, 130, 0.55);
+      color: #fff8db;
       padding: 5px 12px;
       border-radius: 999px;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: 0.04em;
     }
 
     .sync-pill {
       font-size: 0.76rem;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       padding: 5px 12px;
       border-radius: 999px;
     }
@@ -137,7 +137,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
     }
 
     .emblem-box img {
@@ -149,7 +149,7 @@
 
     .hero-title {
       margin: 0 0 4px;
-      font-size: 1.5rem;
+      font-size: 1.52rem;
       font-weight: 800;
       letter-spacing: -0.01em;
       line-height: 1.2;
@@ -171,16 +171,16 @@
     }
 
     .btn-hero-solid {
-      background: #ffd452;
-      color: #16291f;
-      border-color: #ffd452;
+      background: #ffd166;
+      color: #13281e;
+      border-color: #ffd166;
       font-weight: 800;
     }
 
     .btn-hero-ghost {
       background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.32);
+      border-color: rgba(255, 255, 255, 0.34);
     }
 
     .hero-meta {
@@ -217,7 +217,7 @@
 
     .tab-btn {
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       color: var(--text);
       padding: 9px 15px;
       border-radius: 999px;
@@ -234,10 +234,10 @@
     }
 
     .tab-btn.active {
-      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
       border-color: var(--primary);
       color: #fff;
-      box-shadow: 0 6px 16px rgba(21, 115, 71, 0.26);
+      box-shadow: 0 6px 16px rgba(13, 110, 253, 0.22);
     }
 
     .grid-3 {
@@ -322,7 +322,7 @@
     }
 
     .stat-card.accent-top .stat-value { color: #0a53be; }
-    .stat-card.gold-top .stat-value { color: #9a5b00; }
+    .stat-card.gold-top .stat-value { color: #9a5800; }
 
     .stat-sub { font-size: 0.84rem; color: var(--muted); }
 
@@ -389,7 +389,7 @@
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
       border-color: var(--primary);
       color: #fff;
-      box-shadow: 0 6px 14px rgba(21, 115, 71, 0.22);
+      box-shadow: 0 6px 14px rgba(15, 107, 70, 0.22);
     }
 
     .btn-accent {
@@ -419,6 +419,7 @@
       gap: 10px;
     }
 
+    .list-item.item-blue { border-left-color: var(--accent); }
     .list-item:last-child { margin-bottom: 0; }
 
     .item-title { font-weight: 700; margin-bottom: 2px; }
@@ -593,7 +594,7 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0c4b2e;
+      background: #08462d;
       border: 1px solid #48c787;
       color: #fff;
       padding: 11px 18px;
@@ -620,12 +621,12 @@
           <img
             src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMjAgMTQwJz48cmVjdCB3aWR0aD0nMTIwJyBoZWlnaHQ9JzE0MCcgZmlsbD0nI2Y1ZjlZjYnLz48Y2lyY2xlIGN4PSc2MCcgY3k9JzU4JyByPSczOCcgZmlsbD0nI2Q5MmIyYicgc3Ryb2tlPScjMTExJyBzdHJva2Utd2lkdGg9JzMnLz48cmVjdCB4PSc1NCcgY3k9JzI4JyB3aWR0aD0nMTInIGhlaWdodD0nNTMnIGZpbGw9JyNmZmYnIHN0cm9rZT0nIzExMScgc3Ryb2tlLXdpZHRoPScyJy8+PHJlY3QgeD0nMzgnIHk9JzEwNCcgY3k9JzQ0JyBoZWlnaHQ9JzIyJyBmaWxsPSvol2UyYjQzNCcgc3Ryb2tlPScjMTExJyBzdHJva2Utd2lkdGg9JzInLz48dGV4dCB4PSc2MCcgdz0nMTI2JyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC1zaXplPScxMScgZm9udC13ZWlnaHQ9JzgwMCcgZmlsbD0nIzExMSc+WU9HWUFLQVJUQTwvdGV4dD48L3N2Zz4="
             alt="Lambang Daerah Istimewa Yogyakarta"
-            onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'font-weight:800;font-size:0.7rem;color:#157347;text-align:center;line-height:1.1;\'>PROV.<br/>DIY</span>';"
+            onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'font-weight:800;font-size:0.7rem;color:#0f6b46;text-align:center;line-height:1.1;\'>PROV.<br/>DIY</span>';"
           />
         </div>
         <div>
-          <h1 class="hero-title" id="villageName">Desa Sukamakmur</h1>
-          <p class="hero-sub" id="villageSub">Pengajuan Surat, Pengaduan &amp; Transparansi APBDes</p>
+          <h1 class="hero-title" id="villageName">Wonosari</h1>
+          <p class="hero-sub" id="villageSub">Kecamatan Banguntapan, Kabupaten Bantul • Pengajuan Surat, Pengaduan &amp; Transparansi APBDes</p>
         </div>
       </div>
       <div class="quick-actions">
@@ -635,8 +636,8 @@
       </div>
       <div class="hero-meta">
         <div><strong>Jam Layanan:</strong> <span id="heroHours">Senin–Jumat, 08.00–15.00 WIB</span></div>
-        <div><strong>Kontak Desa:</strong> <span id="heroContact">0812-3456-7890</span></div>
-        <div><strong>Lokasi:</strong> <span id="heroAddress">Jl. Balai Desa No. 12</span></div>
+        <div><strong>Kontak Desa:</strong> <span id="heroContact">081219737454</span></div>
+        <div><strong>Lokasi:</strong> <span id="heroAddress">Jl. Gatot Kaca</span></div>
       </div>
     </div>
 
@@ -667,30 +668,30 @@
       lastWaLink: "",
       lastWaLabel: "",
       profile: {
-        name: "Desa Sukamakmur",
-        district: "Daerah Istimewa Yogyakarta",
-        address: "Jl. Balai Desa No. 12, Yogyakarta",
-        contact: "0812-3456-7890",
+        name: "Wonosari",
+        district: "Kecamatan Banguntapan, Kabupaten Bantul, DIY",
+        address: "Jl. Gatot Kaca",
+        contact: "081219737454",
         hours: "Senin–Jumat, 08.00–15.00 WIB",
-        waAdmin: "6281234567890"
+        waAdmin: "6281219737454"
       },
       announcements: [
         { title: "Pelayanan Administrasi & Pengambilan Surat", date: "Senin–Jumat", desc: "Pengajuan surat mandiri dapat dilakukan setiap hari; pengambilan berkas fisik dilayani pukul 08.00–15.00 WIB dengan membawa syarat asli/fotokopi." },
         { title: "Saluran Pengaduan Lingkungan & Infrastruktur", date: "Aktif", desc: "Sertakan detail lokasi RT/RW atau nama jalan serta kondisi terbaru agar perangkat desa dapat mencatat dan menindaklanjuti lebih cepat." }
       ],
       residents: [
-        { id: "W01", nik: "3404011205880001", name: "Ahmad Fauzi", rtRw: "RT 01 / RW 02", address: "Dusun Sukamakmur", job: "Wiraswasta" },
-        { id: "W02", nik: "3404015408920002", name: "Rina Marlina", rtRw: "RT 03 / RW 01", address: "Dusun Karanganyar", job: "Guru" },
-        { id: "W03", nik: "3404010903850003", name: "Budi Santoso", rtRw: "RT 02 / RW 04", address: "Dusun Sumberharjo", job: "Pedagang" },
-        { id: "W04", nik: "3404016111950004", name: "Siti Aminah", rtRw: "RT 04 / RW 03", address: "Dusun Sukamakmur", job: "Ibu Rumah Tangga" }
+        { id: "W01", nik: "3404011205880001", name: "Ahmad Fauzi", rtRw: "RT 01 / RW 02", address: "Wonosari", job: "Wiraswasta" },
+        { id: "W02", nik: "3404015408920002", name: "Rina Marlina", rtRw: "RT 03 / RW 01", address: "Wonosari", job: "Guru" },
+        { id: "W03", nik: "3404010903850003", name: "Budi Santoso", rtRw: "RT 02 / RW 04", address: "Wonosari", job: "Pedagang" },
+        { id: "W04", nik: "3404016111950004", name: "Siti Aminah", rtRw: "RT 04 / RW 03", address: "Wonosari", job: "Ibu Rumah Tangga" }
       ],
       letters: [
-        { id: "SRT-2026-01", applicant: "Rina Marlina", nik: "3404015408920002", type: "Surat Keterangan Domisili", number: "474/015/DS-SM/2026", purpose: "Keperluan administrasi sekolah anak", note: "Sedang diverifikasi berkas pengantar RT/RW.", status: "Diproses", date: "2026-12-10" },
-        { id: "SRT-2026-02", applicant: "Budi Santoso", nik: "3404010903850003", type: "Surat Keterangan Usaha (SKU)", number: "470/014/DS-SM/2026", purpose: "Pengajuan modal usaha mikro", note: "Surat siap diambil di kantor desa pada jam kerja.", status: "Selesai", date: "2026-12-08" }
+        { id: "SRT-2026-01", applicant: "Rina Marlina", nik: "3404015408920002", type: "Surat Keterangan Domisili", number: "474/015/DS-WS/2026", purpose: "Keperluan administrasi sekolah anak", note: "Sedang diverifikasi berkas pengantar RT/RW.", status: "Diproses", date: "2026-12-10" },
+        { id: "SRT-2026-02", applicant: "Budi Santoso", nik: "3404010903850003", type: "Surat Keterangan Usaha (SKU)", number: "470/014/DS-WS/2026", purpose: "Pengajuan modal usaha mikro", note: "Surat siap diambil di kantor desa pada jam kerja.", status: "Selesai", date: "2026-12-08" }
       ],
       complaints: [
         { id: "ADU-01", reporter: "Mulyadi", location: "RT 02 / RW 01", category: "Kebersihan & Lingkungan", detail: "Penumpukan sampah di saluran air dekat gang utama.", note: "", status: "Baru", date: "2026-12-14" },
-        { id: "ADU-02", reporter: "Hendra Wijaya", location: "Dusun Kenanga", category: "Infrastruktur & Jalan", detail: "Lampu penerangan jalan padam pada malam hari.", note: "Sudah diteruskan ke petugas lapangan.", status: "Ditindaklanjuti", date: "2026-12-12" }
+        { id: "ADU-02", reporter: "Hendra Wijaya", location: "Wonosari", category: "Infrastruktur & Jalan", detail: "Lampu penerangan jalan padam pada malam hari.", note: "Sudah diteruskan ke petugas lapangan.", status: "Ditindaklanjuti", date: "2026-12-12" }
       ],
       apbdes: [
         { id: "APB-1", sector: "Pembangunan Desa", item: "Pavingisasi & Drainase Lingkungan", budget: 800000000, realized: 720000000 },
@@ -846,18 +847,18 @@
       w.document.write(`
         <html><head><title>Bukti Tiket ${escapeHtml(r.code)}</title>
         <style>
-          body{font-family:Arial,sans-serif;padding:28px;color:#12261d;line-height:1.55}
-          .box{border:2px solid #157347;border-radius:14px;padding:20px;max-width:520px;margin:0 auto}
-          .head{border-bottom:1px solid #d3e5db;padding-bottom:12px;margin-bottom:14px}
-          .code{font-size:20px;font-weight:800;color:#0c4b2e;background:#dff4ea;display:inline-block;padding:4px 12px;border-radius:8px;margin:6px 0}
+          body{font-family:Arial,sans-serif;padding:28px;color:#10251b;line-height:1.55}
+          .box{border:2px solid #0f6b46;border-radius:14px;padding:20px;max-width:520px;margin:0 auto}
+          .head{border-bottom:1px solid #cfe4d9;padding-bottom:12px;margin-bottom:14px}
+          .code{font-size:20px;font-weight:800;color:#08462d;background:#dcf3e8;display:inline-block;padding:4px 12px;border-radius:8px;margin:6px 0}
           .row{margin:6px 0;font-size:14px}
-          .foot{margin-top:16px;padding-top:12px;border-top:1px dashed #b9d4c6;font-size:12px;color:#51685e}
+          .foot{margin-top:16px;padding-top:12px;border-top:1px dashed #b9d4c6;font-size:12px;color:#4f675c}
         </style></head>
         <body>
           <div class="box">
             <div class="head">
               <strong>${escapeHtml(db.profile.name)}</strong><br/>
-              <span style="font-size:12px;color:#51685e">${escapeHtml(db.profile.district)} • ${escapeHtml(db.profile.address)}</span>
+              <span style="font-size:12px;color:#4f675c">${escapeHtml(db.profile.district)} • ${escapeHtml(db.profile.address)}</span>
             </div>
             <div>Bukti Pencatatan Layanan Warga</div>
             <div class="code">${escapeHtml(r.code)}</div>
@@ -877,7 +878,7 @@
     function buildWaUrl(text) {
       let digits = String(db.profile.waAdmin || "").replace(/\D/g, "");
       if (digits.startsWith("0")) digits = "62" + digits.slice(1);
-      return `https://wa.me/${digits || "6281234567890"}?text=${encodeURIComponent(text)}`;
+      return `https://wa.me/${digits || "6281219737454"}?text=${encodeURIComponent(text)}`;
     }
 
     function switchTab(tab) {
@@ -934,7 +935,7 @@
         applicant,
         nik: nikRaw,
         type,
-        number: `475/0${idx}/DS-SM/2026`,
+        number: `475/0${idx}/DS-WS/2026`,
         purpose,
         note: "",
         status: "Diajukan Warga",
@@ -1124,7 +1125,7 @@
                 </div>
                 <div class="form-group">
                   <label for="cLoc">Lokasi / RT-RW</label>
-                  <input id="cLoc" placeholder="Contoh: RT 02 / RW 01 atau Jl. Melati" required />
+                  <input id="cLoc" placeholder="Contoh: RT 02 / RW 01 atau Jl. Gatot Kaca" required />
                 </div>
                 <div class="form-group">
                   <label for="cCat">Kategori</label>
@@ -1148,7 +1149,7 @@
           <div class="card">
             <h3 class="section-title">Informasi &amp; Pengumuman Desa</h3>
             ${db.announcements.map(a => `
-              <div class="list-item">
+              <div class="list-item item-blue">
                 <div>
                   <div class="item-title">${escapeHtml(a.title)}</div>
                   <div class="item-detail">${escapeHtml(a.desc)}</div>
@@ -1191,10 +1192,10 @@
         document.getElementById("content").innerHTML = `
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-              <label for="searchBox" style="margin:0;">Cek Cepat Kode Tiket, Nama, NIK, Jenis Surat, atau Lokasi</label>
+              <label for="searchBox" style="margin:0;">Cari Kode Tiket, Nama, Jenis Surat, atau Lokasi</label>
               <button class="btn btn-sm" onclick="syncFromCloud()">Muat Data Terbaru</button>
             </div>
-            <input id="searchBox" value="${escapeHtml(searchQuery)}" oninput="updateSearch(this.value)" placeholder="Contoh: SRT-2026-01, ADU-01, atau nama warga..." />
+            <input id="searchBox" value="${escapeHtml(searchQuery)}" oninput="updateSearch(this.value)" placeholder="Contoh: SRT-2026-01 atau Rina..." />
             <div class="filter-row">
               <button type="button" class="filter-chip ${statusFilter === "SEMUA" ? "active" : ""}" onclick="setFilter('SEMUA')">Semua Status</button>
               <button type="button" class="filter-chip ${statusFilter === "AKTIF" ? "active" : ""}" onclick="setFilter('AKTIF')">Sedang Diproses / Baru</button>
@@ -1224,7 +1225,7 @@
             <div class="card">
               <h3 class="section-title">Daftar Pengaduan Warga (${filteredComplaints.length})</h3>
               ${filteredComplaints.length ? filteredComplaints.map(c => `
-                <div class="list-item">
+                <div class="list-item item-blue">
                   <div>
                     <div class="item-title">${escapeHtml(c.category)} <span class="item-meta">(${escapeHtml(c.id)})</span></div>
                     <div class="item-meta">${escapeHtml(c.reporter)} • ${escapeHtml(c.location)} • ${escapeHtml(c.date)}</div>
