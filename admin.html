@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Desa Sukamakmur — Panel Admin Desa</title>
+  <title>Panel Admin Desa — Sistem Informasi Desa</title>
   <style>
     :root {
       --bg: #edf4ef;
@@ -42,7 +42,7 @@
     .container {
       max-width: 980px;
       margin: 0 auto;
-      padding: 18px 14px 60px;
+      padding: 18px 14px 70px;
     }
 
     .hero-card {
@@ -178,7 +178,7 @@
 
     label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 5px; }
 
-    input, select {
+    input, select, textarea {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
@@ -189,11 +189,13 @@
       color: var(--text);
     }
 
-    input:focus, select:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
       background: #ffffff;
     }
+
+    textarea { min-height: 70px; resize: vertical; }
 
     .btn {
       appearance: none;
@@ -241,6 +243,7 @@
     .list-item:last-child { margin-bottom: 0; }
     .item-title { font-weight: 700; margin-bottom: 2px; }
     .item-meta { font-size: 0.84rem; color: var(--muted); }
+    .item-detail { font-size: 0.84rem; color: var(--text); margin-top: 4px; }
 
     .badge {
       display: inline-block;
@@ -253,6 +256,16 @@
     .badge-warn { background: var(--warn-bg); color: var(--warn-text); }
     .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
 
+    .notice-box {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #f3d293;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
     table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
@@ -263,39 +276,44 @@
       bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      background: #13241c;
+      background: #0b462b;
+      border: 1px solid #48b87d;
       color: #ffffff;
-      padding: 10px 18px;
+      padding: 11px 18px;
       border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
       z-index: 2000;
       display: none;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <div id="loginScreen" class="card" style="max-width: 420px; margin: 40px auto;">
+    <div id="loginScreen" class="card" style="max-width: 440px; margin: 36px auto;">
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
         <div class="emblem-box" style="width:50px;height:58px;border:1px solid #d5e4dc;">
           <img
-            src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20220%20260%27%3E%3Cpath%20d%3D%27M110%208l8%2016%2018%203-13%2013%203%2018-16-8-16%208%203-18-13-13%2018-3z%27%20fill%3D%27%23e5b828%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Cpath%20d%3D%27M55%2048c-28%2024-42%2062-36%20102%204%2026%2017%2048%2035%2064l13-12c-15-14-25-33-28-55-5-33%207-64%2029-84z%27%20fill%3D%27%2378b833%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2770%27%20r%3D%276%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%2796%27%20r%3D%276%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%27124%27%20r%3D%276%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%2731%27%20cy%3D%27152%27%20r%3D%276%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M165%2048c28%2024%2042%2062%2036%20102-4%2026-17%2048-35%2064l-13-12c15-14%2025-33%2028-55%205-33-7-64-29-84z%27%20fill%3D%27%23f2c318%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%27126%27%20r%3D%2764%27%20fill%3D%27%23d92b2b%27%20stroke%3D%27%23111%27%20stroke-width%3D%273.5%27%2F%3E%3Cpath%20d%3D%27M74%20114c-8-18-4-38%208-48-2%2015%205%2026%2014%2032-4-16%204-30%2014-36-2%2017%204%2030%2014%2038-2-18%208-32%2020-38-4%2018%202%2034%2012%2044-10%2012-26%2018-42%2018s-32-6-42-18c6-6%2010-16%206-26z%27%20fill%3D%27%23e2b434%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M146%20114c8-18%204-38-8-48%202%2015-5%2026-14%2032%204-16-4-30-14-36%202%2017-4%2030-14%2038%202-18-8-32-20-38%204%2018-2%2034-12%2044%2010%2012%2026%2018%2042%2018s32-6%2042-18c6-6-10-16-6-26z%27%20fill%3D%27%23e2b434%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M104%20188V84h12v104z%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Cpath%20d%3D%27M97%2084h26l-5-12h-16z%27%20fill%3D%27%23e2b434%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M104%2072c0-7%206-12%206-16%200%204%206%209%206%2016z%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M82%20188h56v14H82z%27%20fill%3D%27%23d7ab32%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Cpath%20d%3D%27M62%20204c18-6%2036-4%2048%204%2012-8%2030-10%2048-4l8%2038c-16-6-32-6-46%202-14-8-30-8-46-2z%27%20fill%3D%27%23f7f4e8%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Ctext%20x%3D%27110%27%20y%3D%27232%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2714%27%20font-weight%3D%27800%27%20letter-spacing%3D%271.5%27%20fill%3D%27%23111%27%3EYOGYAKARTA%3C%2Ftext%3E%3C%2Fsvg%3E"
+            src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMjAgMTQwJz48cmVjdCB3aWR0aD0nMTIwJyBoZWlnaHQ9JzE0MCcgZmlsbD0nI2Y1ZjlZjYnLz48Y2lyY2xlIGN4PSc2MCcgY3k9JzU4JyByPSczOCcgZmlsbD0nI2Q5MmIyYicgc3Ryb2tlPScjMTExJyBzdHJva2Utd2lkdGg9JzMnLz48cmVjdCB4PSc1NCcgY3k9JzI4JyB3aWR0aD0nMTInIGhlaWdodD0nNTMnIGZpbGw9JyNmZmYnIHN0cm9rZT0nIzExMScgc3Ryb2tlLXdpZHRoPScyJy8+PHJlY3QgeD0nMzgnIHk9JzEwNCcgY3k9JzQ0JyBoZWlnaHQ9JzIyJyBmaWxsPSvol2UyYjQzNCcgc3Ryb2tlPScjMTExJyBzdHJva2Utd2lkdGg9JzInLz48dGV4dCB4PSc2MCcgdz0nMTI2JyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC1zaXplPScxMScgZm9udC13ZWlnaHQ9JzgwMCcgZmlsbD0nIzExMSc+WU9HWUFLQVJUQTwvdGV4dD48L3N2Zz4="
             alt="Lambang Daerah Istimewa Yogyakarta"
             onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'font-weight:800;font-size:0.65rem;color:#146c43;text-align:center;\'>DIY</span>';"
           />
         </div>
         <div>
           <span class="badge badge-ok">AKSES PERANGKAT DESA</span>
-          <h2 style="margin: 4px 0 0; font-size: 1.2rem;">Login Admin Sukamakmur</h2>
+          <h2 style="margin: 4px 0 0; font-size: 1.2rem;">Login Panel Admin Desa</h2>
         </div>
       </div>
-      <p class="item-meta">Masukkan PIN perangkat desa untuk mengelola kependudukan, persuratan, pengaduan, dan APBDes.</p>
+      <div class="notice-box">
+        Gunakan PIN perangkat desa yang sah. Jika masih memakai PIN bawaan awal, segera perbarui pada menu <strong>Profil &amp; PIN</strong>.
+      </div>
       <form onsubmit="login(event)">
         <div class="form-group">
           <label for="pinInput">PIN Admin</label>
-          <input id="pinInput" type="password" placeholder="PIN bawaan: 1234" required />
+          <input id="pinInput" type="password" placeholder="Masukkan PIN admin" required />
         </div>
         <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk Panel Admin</button>
       </form>
@@ -307,7 +325,7 @@
           <div class="hero-brand">
             <div class="emblem-box">
               <img
-                src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20220%20260%27%3E%3Cpath%20d%3D%27M110%208l8%2016%2018%203-13%2013%203%2018-16-8-16%208%203-18-13-13%2018-3z%27%20fill%3D%27%23e5b828%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Cpath%20d%3D%27M55%2048c-28%2024-42%2062-36%20102%204%2026%2017%2048%2035%2064l13-12c-15-14-25-33-28-55-5-33%207-64%2029-84z%27%20fill%3D%27%2378b833%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%2738%27%20cy%3D%2770%27%20r%3D%276%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%2727%27%20cy%3D%2796%27%20r%3D%276%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%2725%27%20cy%3D%27124%27%20r%3D%276%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Ccircle%20cx%3D%2731%27%20cy%3D%27152%27%20r%3D%276%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M165%2048c28%2024%2042%2062%2036%20102-4%2026-17%2048-35%2064l-13-12c15-14%2025-33%2028-55%205-33-7-64-29-84z%27%20fill%3D%27%23f2c318%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%27110%27%20cy%3D%27126%27%20r%3D%2764%27%20fill%3D%27%23d92b2b%27%20stroke%3D%27%23111%27%20stroke-width%3D%273.5%27%2F%3E%3Cpath%20d%3D%27M74%20114c-8-18-4-38%208-48-2%2015%205%2026%2014%2032-4-16%204-30%2014-36-2%2017%204%2030%2014%2038-2-18%208-32%2020-38-4%2018%202%2034%2012%2044-10%2012-26%2018-42%2018s-32-6-42-18c6-6%2010-16%206-26z%27%20fill%3D%27%23e2b434%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M146%20114c8-18%204-38-8-48%202%2015-5%2026-14%2032%204-16-4-30-14-36%202%2017-4%2030-14%2038%202-18-8-32-20-38%204%2018-2%2034-12%2044%2010%2012%2026%2018%2042%2018s32-6%2042-18c6-6-10-16-6-26z%27%20fill%3D%27%23e2b434%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M104%20188V84h12v104z%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Cpath%20d%3D%27M97%2084h26l-5-12h-16z%27%20fill%3D%27%23e2b434%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M104%2072c0-7%206-12%206-16%200%204%206%209%206%2016z%27%20fill%3D%27%23fff%27%20stroke%3D%27%23111%27%20stroke-width%3D%272%27%2F%3E%3Cpath%20d%3D%27M82%20188h56v14H82z%27%20fill%3D%27%23d7ab32%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Cpath%20d%3D%27M62%20204c18-6%2036-4%2048%204%2012-8%2030-10%2048-4l8%2038c-16-6-32-6-46%202-14-8-30-8-46-2z%27%20fill%3D%27%23f7f4e8%27%20stroke%3D%27%23111%27%20stroke-width%3D%272.5%27%2F%3E%3Ctext%20x%3D%27110%27%20y%3D%27232%27%20text-anchor%3D%27middle%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2714%27%20font-weight%3D%27800%27%20letter-spacing%3D%271.5%27%20fill%3D%27%23111%27%3EYOGYAKARTA%3C%2Ftext%3E%3C%2Fsvg%3E"
+                src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCAxMjAgMTQwJz48cmVjdCB3aWR0aD0nMTIwJyBoZWlnaHQ9JzE0MCcgZmlsbD0nI2Y1ZjlZjYnLz48Y2lyY2xlIGN4PSc2MCcgY3k9JzU4JyByPSczOCcgZmlsbD0nI2Q5MmIyYicgc3Ryb2tlPScjMTExJyBzdHJva2Utd2lkdGg9JzMnLz48cmVjdCB4PSc1NCcgY3k9JzI4JyB3aWR0aD0nMTInIGhlaWdodD0nNTMnIGZpbGw9JyNmZmYnIHN0cm9rZT0nIzExMScgc3Ryb2tlLXdpZHRoPScyJy8+PHJlY3QgeD0nMzgnIHk9JzEwNCcgY3k9JzQ0JyBoZWlnaHQ9JzIyJyBmaWxsPSvol2UyYjQzNCcgc3Ryb2tlPScjMTExJyBzdHJva2Utd2lkdGg9JzInLz48dGV4dCB4PSc2MCcgdz0nMTI2JyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nQXJpYWwsc2Fucy1zZXJpZicgZm9udC1zaXplPScxMScgZm9udC13ZWlnaHQ9JzgwMCcgZmlsbD0nIzExMSc+WU9HWUFLQVJUQTwvdGV4dD48L3N2Zz4="
                 alt="Lambang Daerah Istimewa Yogyakarta"
                 onerror="this.style.display='none';this.parentElement.innerHTML='<span style=\'font-weight:800;font-size:0.7rem;color:#146c43;text-align:center;\'>PROV.<br/>DIY</span>';"
               />
@@ -315,7 +333,7 @@
             <div>
               <span class="hero-pill">PANEL ADMIN • <span id="syncStatus">Lokal</span></span>
               <h1 class="hero-title" id="aVillageName">Desa Sukamakmur</h1>
-              <p class="hero-sub" id="aVillageSub">Kecamatan Ciomas, Kabupaten Bogor</p>
+              <p class="hero-sub" id="aVillageSub">Daerah Istimewa Yogyakarta</p>
             </div>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
@@ -331,6 +349,7 @@
         <button class="tab-btn" data-tab="penduduk" onclick="switchTab('penduduk')">Penduduk</button>
         <button class="tab-btn" data-tab="persuratan" onclick="switchTab('persuratan')">Persuratan</button>
         <button class="tab-btn" data-tab="pengaduan" onclick="switchTab('pengaduan')">Pengaduan</button>
+        <button class="tab-btn" data-tab="pengumuman" onclick="switchTab('pengumuman')">Pengumuman</button>
         <button class="tab-btn" data-tab="apbdes" onclick="switchTab('apbdes')">APBDes</button>
         <button class="tab-btn" data-tab="pengaturan" onclick="switchTab('pengaturan')">Profil &amp; PIN</button>
       </div>
@@ -339,7 +358,7 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbzjIU9ldQEA8tzreTf7SABXkqDjcTXCZ7V15pJ6Ai2LTqsaG-H2-VOczZCfq9-Xk4Y7/exec";
@@ -350,24 +369,29 @@
       lastWaLabel: "",
       profile: {
         name: "Desa Sukamakmur",
-        district: "Kecamatan Ciomas, Kabupaten Bogor",
-        address: "Jl. Raya Sukamakmur No. 12, Ciomas, Kab. Bogor",
+        district: "Daerah Istimewa Yogyakarta",
+        address: "Jl. Balai Desa No. 12, Yogyakarta",
         contact: "0812-3456-7890",
+        hours: "Senin–Jumat, 08.00–15.00 WIB",
         waAdmin: "6281234567890"
       },
+      announcements: [
+        { title: "Pelayanan Administrasi & Pengambilan Surat", date: "Senin–Jumat", desc: "Pengajuan surat mandiri dapat dilakukan setiap hari; pengambilan berkas fisik dilayani pukul 08.00–15.00 WIB dengan membawa syarat asli/fotokopi." },
+        { title: "Saluran Pengaduan Lingkungan & Infrastruktur", date: "Aktif", desc: "Sertakan detail lokasi RT/RW atau nama jalan serta kondisi terbaru agar perangkat desa dapat mencatat dan menindaklanjuti lebih cepat." }
+      ],
       residents: [
-        { id: "W01", nik: "3201011205880001", name: "Ahmad Fauzi", rtRw: "RT 01 / RW 02", address: "Kp. Sukamakmur", job: "Wiraswasta" },
-        { id: "W02", nik: "3201015408920002", name: "Rina Marlina", rtRw: "RT 03 / RW 01", address: "Kp. Ciomas Hilir", job: "Guru" },
-        { id: "W03", nik: "3201010903850003", name: "Budi Santoso", rtRw: "RT 02 / RW 04", address: "Kp. Pasir Jaya", job: "Pedagang" },
-        { id: "W04", nik: "3201016111950004", name: "Siti Aminah", rtRw: "RT 04 / RW 03", address: "Kp. Sukamakmur", job: "Ibu Rumah Tangga" }
+        { id: "W01", nik: "3404011205880001", name: "Ahmad Fauzi", rtRw: "RT 01 / RW 02", address: "Dusun Sukamakmur", job: "Wiraswasta" },
+        { id: "W02", nik: "3404015408920002", name: "Rina Marlina", rtRw: "RT 03 / RW 01", address: "Dusun Karanganyar", job: "Guru" },
+        { id: "W03", nik: "3404010903850003", name: "Budi Santoso", rtRw: "RT 02 / RW 04", address: "Dusun Sumberharjo", job: "Pedagang" },
+        { id: "W04", nik: "3404016111950004", name: "Siti Aminah", rtRw: "RT 04 / RW 03", address: "Dusun Sukamakmur", job: "Ibu Rumah Tangga" }
       ],
       letters: [
-        { id: "SRT-2026-01", applicant: "Rina Marlina", nik: "3201015408920002", type: "Surat Keterangan Domisili", number: "474/015/DS-SM/2026", purpose: "Keperluan administrasi sekolah anak", status: "Diproses", date: "2026-12-10" },
-        { id: "SRT-2026-02", applicant: "Budi Santoso", nik: "3201010903850003", type: "Surat Keterangan Usaha (SKU)", number: "470/014/DS-SM/2026", purpose: "Pengajuan modal usaha mikro", status: "Selesai", date: "2026-12-08" }
+        { id: "SRT-2026-01", applicant: "Rina Marlina", nik: "3404015408920002", type: "Surat Keterangan Domisili", number: "474/015/DS-SM/2026", purpose: "Keperluan administrasi sekolah anak", note: "Sedang diverifikasi berkas pengantar RT/RW.", status: "Diproses", date: "2026-12-10" },
+        { id: "SRT-2026-02", applicant: "Budi Santoso", nik: "3404010903850003", type: "Surat Keterangan Usaha (SKU)", number: "470/014/DS-SM/2026", purpose: "Pengajuan modal usaha mikro", note: "Surat siap diambil di kantor desa pada jam kerja.", status: "Selesai", date: "2026-12-08" }
       ],
       complaints: [
-        { id: "ADU-01", reporter: "Mulyadi", location: "RT 02 / RW 01", category: "Kebersihan & Lingkungan", detail: "Penumpukan sampah di saluran air dekat gang utama.", status: "Baru", date: "2026-12-14" },
-        { id: "ADU-02", reporter: "Hendra Wijaya", location: "Dusun Kenanga", category: "Infrastruktur & Jalan", detail: "Lampu penerangan jalan padam pada malam hari.", status: "Ditindaklanjuti", date: "2026-12-12" }
+        { id: "ADU-01", reporter: "Mulyadi", location: "RT 02 / RW 01", category: "Kebersihan & Lingkungan", detail: "Penumpukan sampah di saluran air dekat gang utama.", note: "", status: "Baru", date: "2026-12-14" },
+        { id: "ADU-02", reporter: "Hendra Wijaya", location: "Dusun Kenanga", category: "Infrastruktur & Jalan", detail: "Lampu penerangan jalan padam pada malam hari.", note: "Sudah diteruskan ke petugas lapangan.", status: "Ditindaklanjuti", date: "2026-12-12" }
       ],
       apbdes: [
         { id: "APB-1", sector: "Pembangunan Desa", item: "Pavingisasi & Drainase Lingkungan", budget: 800000000, realized: 720000000 },
@@ -384,7 +408,12 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return fallback;
         const parsed = JSON.parse(raw);
-        return { ...fallback, ...parsed, profile: { ...fallback.profile, ...(parsed.profile || {}) } };
+        return {
+          ...fallback,
+          ...parsed,
+          profile: { ...fallback.profile, ...(parsed.profile || {}) },
+          announcements: Array.isArray(parsed.announcements) && parsed.announcements.length ? parsed.announcements : fallback.announcements
+        };
       } catch (e) {
         return cloneDefault();
       }
@@ -412,7 +441,12 @@
         const remote = await res.json();
         if (remote && !remote.empty && remote.profile) {
           const fallback = cloneDefault();
-          db = { ...fallback, ...remote, profile: { ...fallback.profile, ...(remote.profile || {}) } };
+          db = {
+            ...fallback,
+            ...remote,
+            profile: { ...fallback.profile, ...(remote.profile || {}) },
+            announcements: Array.isArray(remote.announcements) && remote.announcements.length ? remote.announcements : fallback.announcements
+          };
           localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
           render();
         }
@@ -450,10 +484,11 @@
 
     function showToast(msg) {
       const el = document.getElementById("toast");
+      if (!el) return;
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => { el.style.display = "none"; }, 2400);
+      showToast._t = setTimeout(() => { el.style.display = "none"; }, 3800);
     }
 
     async function login(e) {
@@ -487,32 +522,47 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "cadangan-portal-desa-sukamakmur.json";
+      a.download = "cadangan-portal-desa.json";
       a.click();
       URL.revokeObjectURL(url);
-      showToast("Cadangan JSON diunduh");
+      showToast("Berhasil dicadangkan ke file JSON");
+    }
+
+    async function resetDemoData() {
+      if (!confirm("Kembalikan data ke set awal bawaan? Perubahan lokal yang belum dicadangkan akan diganti set awal.")) return;
+      const currentPin = db.adminPin;
+      db = cloneDefault();
+      db.adminPin = currentPin || "1234";
+      render();
+      showToast("Data dikembalikan ke set awal");
+      await saveData();
     }
 
     async function addResident(e) {
       e.preventDefault();
+      const nikRaw = document.getElementById("rNik").value.replace(/\D/g, "");
+      if (nikRaw.length !== 16) {
+        showToast("NIK penduduk harus 16 digit angka");
+        return;
+      }
       db.residents.push({
         id: "W" + String(db.residents.length + 1).padStart(2, "0"),
         name: document.getElementById("rName").value.trim(),
-        nik: document.getElementById("rNik").value.trim(),
+        nik: nikRaw,
         rtRw: document.getElementById("rRtRw").value.trim(),
         address: document.getElementById("rAddr").value.trim(),
         job: document.getElementById("rJob").value.trim()
       });
       e.target.reset();
       render();
-      showToast("Penduduk ditambahkan");
+      showToast("Berhasil disimpan! Penduduk ditambahkan.");
       await saveData();
     }
 
     async function delResident(id) {
       db.residents = db.residents.filter((r) => r.id !== id);
       render();
-      showToast("Penduduk dihapus");
+      showToast("Data penduduk dihapus");
       await saveData();
     }
 
@@ -522,6 +572,17 @@
         item.status = st;
         render();
         showToast("Status surat diperbarui");
+        await saveData();
+      }
+    }
+
+    async function saveLetterNote(id) {
+      const el = document.getElementById("lnote_" + id);
+      const item = db.letters.find((l) => l.id === id);
+      if (item && el) {
+        item.note = el.value.trim();
+        render();
+        showToast("Catatan surat tersimpan");
         await saveData();
       }
     }
@@ -536,10 +597,47 @@
       }
     }
 
+    async function saveComplaintNote(id) {
+      const el = document.getElementById("cnote_" + id);
+      const item = db.complaints.find((c) => c.id === id);
+      if (item && el) {
+        item.note = el.value.trim();
+        render();
+        showToast("Tindak lanjut pengaduan tersimpan");
+        await saveData();
+      }
+    }
+
     async function delComplaint(id) {
       db.complaints = db.complaints.filter((c) => c.id !== id);
       render();
-      showToast("Pengaduan dihapus");
+      showToast("Data pengaduan dihapus");
+      await saveData();
+    }
+
+    async function addAnnouncement(e) {
+      e.preventDefault();
+      const title = document.getElementById("annTitle").value.trim();
+      const date = document.getElementById("annDate").value.trim();
+      const desc = document.getElementById("annDesc").value.trim();
+      if (!title || !date || !desc) {
+        showToast("Lengkapi judul, label waktu, dan isi pengumuman");
+        return;
+      }
+      db.announcements.unshift({ title, date, desc });
+      e.target.reset();
+      render();
+      showToast("Berhasil disimpan! Pengumuman dipublikasikan.");
+      await saveData();
+    }
+
+    async function delAnnouncement(idx) {
+      db.announcements.splice(idx, 1);
+      if (!db.announcements.length) {
+        db.announcements = cloneDefault().announcements;
+      }
+      render();
+      showToast("Pengumuman diperbarui");
       await saveData();
     }
 
@@ -551,7 +649,7 @@
         <html><head><title>${escapeHtml(item.number)}</title>
         <style>body{font-family:Georgia,serif;padding:42px;line-height:1.65;color:#111}h2,h4{margin:0;text-align:center}hr{border:1px solid #111;margin:14px 0 22px}.box{margin:16px 0 16px 24px}.ttd{margin-top:48px;text-align:right}</style></head>
         <body>
-          <h4>PEMERINTAH KABUPATEN BOGOR<br/>KECAMATAN CIOMAS</h4>
+          <h4>PEMERINTAH ${escapeHtml(db.profile.district.toUpperCase())}</h4>
           <h2>KANTOR KEPALA ${escapeHtml(db.profile.name.toUpperCase())}</h2>
           <p style="text-align:center;font-size:13px;margin-top:4px;">${escapeHtml(db.profile.address)}</p>
           <hr/>
@@ -587,7 +685,7 @@
       });
       e.target.reset();
       render();
-      showToast("Pos APBDes ditambah");
+      showToast("Berhasil disimpan! Pos APBDes ditambah.");
       await saveData();
     }
 
@@ -604,18 +702,23 @@
       db.profile.district = document.getElementById("sDist").value.trim();
       db.profile.address = document.getElementById("sAddr").value.trim();
       db.profile.contact = document.getElementById("sCont").value.trim();
+      db.profile.hours = document.getElementById("sHours").value.trim();
       let wa = document.getElementById("sWa").value.replace(/\D/g, "");
       if (wa.startsWith("0")) wa = "62" + wa.slice(1);
       if (wa) db.profile.waAdmin = wa;
       const np = document.getElementById("sPin").value.trim();
-      if (np.length >= 4) db.adminPin = np;
+      if (np.length >= 4) {
+        db.adminPin = np;
+        document.getElementById("sPin").value = "";
+      }
       render();
-      showToast("Pengaturan & WA Admin tersimpan");
+      showToast("Berhasil disimpan! Pengaturan & WA Admin diperbarui.");
       await saveData();
     }
 
     function render() {
       if (!unlocked) return;
+      document.title = `Panel Admin — ${db.profile.name}`;
       document.getElementById("aVillageName").textContent = db.profile.name;
       document.getElementById("aVillageSub").textContent = `${db.profile.district} • ${db.profile.address}`;
 
@@ -640,7 +743,7 @@
               ${db.letters.slice(0, 4).map((l) => `
                 <div class="list-item">
                   <div>
-                    <div class="item-title">${escapeHtml(l.applicant)}</div>
+                    <div class="item-title">${escapeHtml(l.applicant)} <span class="item-meta">(${escapeHtml(l.id)})</span></div>
                     <div class="item-meta">${escapeHtml(l.type)} • ${escapeHtml(l.number)}</div>
                   </div>
                   <span class="badge ${l.status === "Selesai" ? "badge-ok" : "badge-warn"}">${escapeHtml(l.status)}</span>
@@ -652,7 +755,7 @@
               ${db.complaints.slice(0, 4).map((c) => `
                 <div class="list-item">
                   <div>
-                    <div class="item-title">${escapeHtml(c.category)}</div>
+                    <div class="item-title">${escapeHtml(c.category)} <span class="item-meta">(${escapeHtml(c.id)})</span></div>
                     <div class="item-meta">${escapeHtml(c.reporter)} • ${escapeHtml(c.location)}</div>
                   </div>
                   <span class="badge ${c.status === "Selesai" ? "badge-ok" : "badge-warn"}">${escapeHtml(c.status)}</span>
@@ -660,13 +763,21 @@
               `).join("")}
             </div>
           </div>
+
+          <div class="card">
+            <h3 class="section-title">Keperluan Uji Coba &amp; Dokumentasi</h3>
+            <p class="item-meta" style="margin-bottom:10px;">
+              Gunakan <strong>Cadangkan JSON</strong> sebelum menguji fitur agar data dapat dipulihkan, atau kembalikan ke set awal bila diperlukan.
+            </p>
+            <button type="button" class="btn btn-sm" onclick="resetDemoData()">Kembalikan ke Set Awal</button>
+          </div>
         `;
         return;
       }
 
       if (tab === "penduduk") {
         const filteredRes = db.residents.filter((r) =>
-          !resQuery || r.name.toLowerCase().includes(resQuery) || r.nik.includes(resQuery) || r.rtRw.toLowerCase().includes(resQuery)
+          !resQuery || r.name.toLowerCase().includes(resQuery) || String(r.nik || "").includes(resQuery) || r.rtRw.toLowerCase().includes(resQuery)
         );
         document.getElementById("adminContent").innerHTML = `
           <div class="grid-2">
@@ -674,7 +785,7 @@
               <h3 class="section-title">Tambah Penduduk</h3>
               <form onsubmit="addResident(event)">
                 <div class="form-group"><label>Nama Lengkap</label><input id="rName" required /></div>
-                <div class="form-group"><label>NIK</label><input id="rNik" required /></div>
+                <div class="form-group"><label>NIK (16 Digit)</label><input id="rNik" inputmode="numeric" maxlength="16" required /></div>
                 <div class="form-group"><label>RT / RW</label><input id="rRtRw" required /></div>
                 <div class="form-group"><label>Alamat</label><input id="rAddr" required /></div>
                 <div class="form-group"><label>Pekerjaan</label><input id="rJob" required /></div>
@@ -708,20 +819,24 @@
 
       if (tab === "persuratan") {
         const filteredLet = db.letters.filter((l) =>
-          !letQuery || l.applicant.toLowerCase().includes(letQuery) || l.type.toLowerCase().includes(letQuery) || l.number.toLowerCase().includes(letQuery)
+          !letQuery || l.id.toLowerCase().includes(letQuery) || l.applicant.toLowerCase().includes(letQuery) || l.type.toLowerCase().includes(letQuery) || l.number.toLowerCase().includes(letQuery)
         );
         document.getElementById("adminContent").innerHTML = `
           <div class="card">
             <h3 class="section-title">Kelola &amp; Cetak Surat (${filteredLet.length})</h3>
             <div class="form-group">
-              <input value="${escapeHtml(letQuery)}" oninput="letQuery=this.value.trim().toLowerCase();render();" placeholder="Cari nama pemohon, jenis surat, atau nomor surat..." />
+              <input value="${escapeHtml(letQuery)}" oninput="letQuery=this.value.trim().toLowerCase();render();" placeholder="Cari kode tiket, nama pemohon, jenis surat, atau nomor surat..." />
             </div>
             ${filteredLet.map((l) => `
               <div class="list-item">
-                <div>
-                  <div class="item-title">${escapeHtml(l.applicant)} — ${escapeHtml(l.type)}</div>
+                <div style="flex:1;">
+                  <div class="item-title">${escapeHtml(l.applicant)} — ${escapeHtml(l.type)} <span class="item-meta">(${escapeHtml(l.id)})</span></div>
                   <div class="item-meta">${escapeHtml(l.number)} • NIK: ${escapeHtml(l.nik)} • ${escapeHtml(l.date)}</div>
-                  <div class="item-meta" style="margin-top: 4px;">Keperluan: ${escapeHtml(l.purpose)}</div>
+                  <div class="item-detail">Keperluan: ${escapeHtml(l.purpose)}</div>
+                  <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <input id="lnote_${l.id}" value="${escapeHtml(l.note || "")}" placeholder="Catatan petugas (misal: siap diambil di kantor desa)" style="max-width:340px;padding:7px 10px;font-size:0.84rem;" />
+                    <button type="button" class="btn btn-sm" onclick="saveLetterNote('${l.id}')">Simpan Catatan</button>
+                  </div>
                 </div>
                 <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end;">
                   <select style="width: auto;" onchange="updLetter('${l.id}', this.value)">
@@ -744,10 +859,14 @@
             <h3 class="section-title">Kelola Pengaduan</h3>
             ${db.complaints.map((c) => `
               <div class="list-item">
-                <div>
-                  <div class="item-title">${escapeHtml(c.category)} (${escapeHtml(c.location)})</div>
+                <div style="flex:1;">
+                  <div class="item-title">${escapeHtml(c.category)} (${escapeHtml(c.location)}) <span class="item-meta">(${escapeHtml(c.id)})</span></div>
                   <div class="item-meta">${escapeHtml(c.reporter)} • ${escapeHtml(c.date)}</div>
-                  <div class="item-meta" style="margin-top: 4px;">${escapeHtml(c.detail)}</div>
+                  <div class="item-detail">${escapeHtml(c.detail)}</div>
+                  <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <input id="cnote_${c.id}" value="${escapeHtml(c.note || "")}" placeholder="Catatan tindak lanjut petugas..." style="max-width:340px;padding:7px 10px;font-size:0.84rem;" />
+                    <button type="button" class="btn btn-sm" onclick="saveComplaintNote('${c.id}')">Simpan Tindak Lanjut</button>
+                  </div>
                 </div>
                 <div style="display: flex; gap: 6px; align-items: center;">
                   <select style="width: auto;" onchange="updComplaint('${c.id}', this.value)">
@@ -759,6 +878,35 @@
                 </div>
               </div>
             `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (tab === "pengumuman") {
+        document.getElementById("adminContent").innerHTML = `
+          <div class="grid-2">
+            <div class="card">
+              <h3 class="section-title">Tambah Pengumuman Desa</h3>
+              <form onsubmit="addAnnouncement(event)">
+                <div class="form-group"><label>Judul Pengumuman</label><input id="annTitle" required /></div>
+                <div class="form-group"><label>Label Waktu / Status</label><input id="annDate" placeholder="Contoh: Des 2026 atau Aktif" required /></div>
+                <div class="form-group"><label>Isi Pengumuman</label><textarea id="annDesc" required></textarea></div>
+                <button class="btn btn-primary" type="submit">Publikasikan</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 class="section-title">Daftar Pengumuman Aktif (${db.announcements.length})</h3>
+              ${db.announcements.map((a, idx) => `
+                <div class="list-item">
+                  <div>
+                    <div class="item-title">${escapeHtml(a.title)} <span class="badge badge-ok">${escapeHtml(a.date)}</span></div>
+                    <div class="item-detail">${escapeHtml(a.desc)}</div>
+                  </div>
+                  <button class="btn btn-sm btn-danger" onclick="delAnnouncement(${idx})">Hapus</button>
+                </div>
+              `).join("")}
+            </div>
           </div>
         `;
         return;
@@ -799,9 +947,10 @@
           <h3 class="section-title">Profil Desa, WhatsApp Admin &amp; PIN</h3>
           <form onsubmit="saveSettings(event)">
             <div class="form-group"><label>Nama Desa</label><input id="sName" value="${escapeHtml(db.profile.name)}" required /></div>
-            <div class="form-group"><label>Kecamatan &amp; Kabupaten</label><input id="sDist" value="${escapeHtml(db.profile.district)}" required /></div>
-            <div class="form-group"><label>Alamat</label><input id="sAddr" value="${escapeHtml(db.profile.address)}" required /></div>
-            <div class="form-group"><label>Kontak</label><input id="sCont" value="${escapeHtml(db.profile.contact)}" required /></div>
+            <div class="form-group"><label>Wilayah / Provinsi / Kabupaten</label><input id="sDist" value="${escapeHtml(db.profile.district)}" required /></div>
+            <div class="form-group"><label>Alamat Kantor Desa</label><input id="sAddr" value="${escapeHtml(db.profile.address)}" required /></div>
+            <div class="form-group"><label>Kontak Resmi</label><input id="sCont" value="${escapeHtml(db.profile.contact)}" required /></div>
+            <div class="form-group"><label>Jam Pelayanan</label><input id="sHours" value="${escapeHtml(db.profile.hours || "Senin–Jumat, 08.00–15.00 WIB")}" required /></div>
             <div class="form-group"><label>WhatsApp Admin (62...)</label><input id="sWa" value="${escapeHtml(db.profile.waAdmin)}" required /></div>
             <div class="form-group"><label>PIN Admin Baru (opsional)</label><input id="sPin" type="password" placeholder="Minimal 4 karakter" /></div>
             <button class="btn btn-primary" type="submit">Simpan Pengaturan</button>
